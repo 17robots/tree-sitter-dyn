@@ -3,7 +3,7 @@ Phase 3: T!E, A | B, try, catch, fail, errdefer
 ==================
 
 enum FsErr {
-  NotFound(str),
+  NotFound([]const u8),
   PermissionDenied,
 }
 
@@ -14,7 +14,7 @@ enum ParseErr {
 
 type AppErr = FsErr | ParseErr
 
-fn load(path: str) i32!(FsErr | ParseErr) {
+fn load(path: []const u8) i32!(FsErr | ParseErr) {
   errdefer cleanup()
   if path.len == 0 {
     fail ParseErr.Empty
@@ -52,7 +52,9 @@ fn main() {
       (enum_member
         (identifier)
         (type
-          (primitive)))
+          (array_type
+            (type
+              (primitive)))))
       (enum_member
         (identifier))))
   (declaration
@@ -82,7 +84,9 @@ fn main() {
         (identifier)
         (type_qualifier
           (type
-            (primitive))))
+            (array_type
+              (type
+                (primitive))))))
       (fallible_type
         (type
           (primitive))

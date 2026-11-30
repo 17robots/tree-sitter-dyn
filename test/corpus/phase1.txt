@@ -1,7 +1,9 @@
 ==================
 Phase 1 raw strings, labels, shorthand, and .len
 ==================
-use col "std/collections", raw "std/io", "std/mem"
+use col "std/collections"
+use raw "std/io"
+use "std/mem"
 
 enum Shape {
   Empty,
@@ -32,10 +34,14 @@ line 2 with "quotes" and \slashes`
     (use
       (import
         alias: (identifier)
-        path: (string_))
+        path: (string_))))
+  (declaration
+    (use
       (import
         alias: (identifier)
-        path: (string_))
+        path: (string_))))
+  (declaration
+    (use
       (import
         path: (string_))))
   (declaration

@@ -1,0 +1,247 @@
+==================
+Asm with one line and with a block of lines
+==================
+fn wfi() { #asm("wfi") }
+fn read(cell: *u32) u32 {
+  value: u32 = 0
+  #asm("mov {}, dword ptr [{}]", value, cell)
+  #asm({
+    "1: lr.w {}, ({})"
+    "bnez {}, 1b"
+  }, value, cell, value)
+  return value
+}
+---
+
+(source_file
+  (declaration
+    (fn
+      (identifier)
+      (block
+        (asm
+          (string_)))))
+  (declaration
+    (fn
+      (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (pointer_type
+              (type
+                (primitive))))))
+      (type
+        (primitive))
+      (block
+        (variable
+          (identifier)
+          (type
+            (primitive))
+          (number_))
+        (asm
+          (string_)
+          (primary
+            (identifier))
+          (primary
+            (identifier)))
+        (asm
+          (asm_lines
+            (string_)
+            (string_))
+          (primary
+            (identifier))
+          (primary
+            (identifier))
+          (primary
+            (identifier)))
+        (return_
+          (primary
+            (identifier)))))))
+
+==================
+Asm as a value and in a defer
+==================
+fn f() {
+  defer #asm("fence")
+  x := #asm("rdtime {}", t)
+}
+---
+
+(source_file
+  (declaration
+    (fn
+      (identifier)
+      (block
+        (defer
+          (asm
+            (string_)))
+        (variable
+          (identifier)
+          (asm
+            (string_)
+            (primary
+              (identifier))))))))
+
+==================
+Export fn
+==================
+export fn trap_entry "dyn_trap_entry"(frame: *u8, cause: u64) u64 {
+  return cause
+}
+export fn start "_start"() {
+}
+---
+
+(source_file
+  (declaration
+    (export_fn
+      (identifier)
+      (string_)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (pointer_type
+              (type
+                (primitive))))))
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (type
+        (primitive))
+      (block
+        (return_
+          (primary
+            (identifier))))))
+  (declaration
+    (export_fn
+      (identifier)
+      (string_)
+      (block))))
+
+==================
+Volatile loads and stores
+==================
+fn poll(base: usize) u32 {
+  #volatile_store(u32, base + 4, 1)
+  for #volatile_load(u32, base) & 1 == 0 {}
+  return #volatile_load(u8, base + 8) + 1
+}
+---
+
+(source_file
+  (declaration
+    (fn
+      (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (type
+        (primitive))
+      (block
+        (volatile_store
+          (type
+            (primitive))
+          (binary
+            (primary
+              (identifier))
+            (number_))
+          (number_))
+        (for_
+          (for_condition
+            (binary
+              (binary
+                (volatile_load
+                  (type
+                    (primitive))
+                  (primary
+                    (identifier)))
+                (number_))
+              (number_)))
+          (block))
+        (return_
+          (binary
+            (volatile_load
+              (type
+                (primitive))
+              (binary
+                (primary
+                  (identifier))
+                (number_)))
+            (number_)))))))
+
+==================
+Vector type names are types
+==================
+struct Lanes { a: f32x4, b: [2]u64x2 }
+---
+
+(source_file
+  (declaration
+    (struct
+      (identifier)
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (vector_type))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (array_type
+              (number_)
+              (type
+                (vector_type)))))))))
+
+==================
+Vector type names are not names
+==================
+fn main() { f32x4 := 1 }
+---
+
+(source_file
+  (declaration
+    (fn
+      (identifier)
+      (block
+        (ERROR
+          (number_))))))
+
+==================
+A global of function type before a fn declaration
+==================
+handler: fn([]const u8)
+fn run(f: fn(u32)i32) {}
+---
+
+(source_file
+  (declaration
+    (variable
+      (identifier)
+      (type_qualifier
+        (type
+          (fn_type
+            (fn_type_parameter
+              (type
+                (array_type
+                  (type
+                    (primitive))))))))))
+  (declaration
+    (fn
+      (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (fn_type
+              (fn_type_parameter
+                (type
+                  (primitive)))
+              (type
+                (primitive))))))
+      (block))))
