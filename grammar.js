@@ -22,8 +22,24 @@ module.exports = grammar({
   name: "dyn",
   extras: ($) => [/\s/, $.comment],
   word: ($) => $.identifier,
+  // Words that cannot be names. The compiler also reserves union, which
+  // declares nothing and so has no token here.
   reserved: {
-    global: (_) => ["distinct", "packed"],
+    global: (_) => [
+      "distinct",
+      "packed",
+      "nocopy",
+      "u8x16",
+      "i8x16",
+      "u16x8",
+      "i16x8",
+      "u32x4",
+      "i32x4",
+      "u64x2",
+      "i64x2",
+      "f32x4",
+      "f64x2",
+    ],
   },
   // Pure choices would appear in every tree only as wrapper nodes. Inlining
   // them removes about a third of all nodes without changing what parses.
@@ -38,6 +54,8 @@ module.exports = grammar({
     [$.field_type, $.primary, $.struct_literal],
     [$.primary, $.struct_literal],
     [$.array_type, $.array_literal],
+    [$.fn_type],
+    [$.fallible_type, $.fn_type],
   ],
   rules: {
     source_file: ($) =>
@@ -62,6 +80,7 @@ module.exports = grammar({
             $.struct,
             $.enum,
             $.fn,
+            $.export_fn,
             $.extern_fn,
             $.extern_variable,
             $.type_alias,
@@ -69,7 +88,8 @@ module.exports = grammar({
           ),
         ),
       ),
-    use: ($) => seq(token("use"), $.import, repeat(seq(",", $.import))),
+    // One module per use.
+    use: ($) => seq(token("use"), $.import),
     import: ($) =>
       seq(optional(field("alias", $.identifier)), field("path", $.string_)),
     variable: ($) =>
@@ -136,6 +156,19 @@ module.exports = grammar({
         optional(choice($.fallible_type, $.type)),
         $.block,
       ),
+    // export fn local "symbol"(...): a Dyn function under an exact linker symbol.
+    export_fn: ($) =>
+      seq(
+        token("export"),
+        token("fn"),
+        field("name", $.identifier),
+        field("link_name", $.string_),
+        "(",
+        commaSep($.fn_param),
+        ")",
+        optional($.type),
+        $.block,
+      ),
     extern_fn: ($) =>
       prec.right(
         seq(
@@ -186,7 +219,8 @@ module.exports = grammar({
         $.panic,
         $.static_assert,
         $.init,
-        $.syscall,
+        $.asm,
+        $.volatile_store,
         $.type_alias,
         $.block,
       ),
@@ -224,7 +258,7 @@ module.exports = grammar({
           // for x, i in xs: the element's index.
           optional(seq(",", field("index", $.identifier))),
           token("in"),
-          choice($.range, $.step, $.reverse, $.expression),
+          choice($.range, $.reverse, $.expression),
         ),
         $.expression,
       ),
@@ -240,7 +274,7 @@ module.exports = grammar({
           $.case_,
           $.for_,
           $.panic,
-          $.syscall,
+          $.asm,
         ),
       ),
     errdefer: ($) =>
@@ -255,7 +289,7 @@ module.exports = grammar({
           $.case_,
           $.for_,
           $.panic,
-          $.syscall,
+          $.asm,
         ),
       ),
     assignment: ($) =>
@@ -284,7 +318,17 @@ module.exports = grammar({
     panic: ($) => seq(token("#panic"), "(", $.expression, ")"),
     init: ($) => seq(token("#init"), "(", $.expression, ")"),
     take: ($) => seq(token("#take"), "(", $.expression, ")"),
-    syscall: ($) => seq(token("#syscall"), "(", commaSep($.expression), ")"),
+    // #asm("text {}", operands...) or #asm({ "line" "line" }, operands...).
+    asm: ($) =>
+      seq(
+        token("#asm"),
+        "(",
+        choice($.string_, $.asm_lines),
+        repeat(seq(",", $.expression)),
+        optional(","),
+        ")",
+      ),
+    asm_lines: ($) => seq("{", repeat($.string_), "}"),
     range: ($) => seq($.expression, choice("..", "..="), $.expression),
     type_qualifier: ($) => seq(":", $.type),
     type: ($) =>
@@ -298,6 +342,7 @@ module.exports = grammar({
           $.fn_type,
           $.pointer_type,
           $.primitive,
+          $.vector_type,
         ),
       ),
     paren_type: ($) => seq("(", $.type, ")"),
@@ -333,15 +378,17 @@ module.exports = grammar({
           "isize",
           "usize",
           "bool",
-          "str",
           "rawptr",
           "any",
         ),
       ),
+    // Reserved for 128-bit vector types; core/simd provides vectors today.
+    vector_type: (_) =>
+      choice("u8x16", "i8x16", "u16x8", "i16x8", "u32x4", "i32x4", "u64x2", "i64x2", "f32x4", "f64x2"),
+    // No precedence on the result: a global of function type followed by a
+    // fn declaration parses both ways until the next token decides.
     fn_type: ($) =>
-      prec.right(
-        seq(token("fn"), "(", commaSep($.fn_type_parameter), ")", optional(choice($.fallible_type, $.type))),
-      ),
+      seq(token("fn"), "(", commaSep($.fn_type_parameter), ")", optional(choice($.fallible_type, $.type))),
     // Parameter names in a function type are documentation only.
     fn_type_parameter: ($) =>
       seq(optional(seq(field("name", $.identifier), ":")), $.type),
@@ -362,7 +409,9 @@ module.exports = grammar({
         $.float_op,
         $.load,
         $.typeof,
-        $.syscall,
+        $.asm,
+        $.volatile_load,
+        $.volatile_store,
       ),
     try_: ($) => prec(PREC.PREFIX, seq(token("try"), $.expression)),
     catch_: ($) =>
@@ -393,6 +442,7 @@ module.exports = grammar({
         $.float_op,
         $.load,
         $.typeof,
+        $.volatile_load,
       )),
     primary: ($) =>
       choice(
@@ -479,9 +529,12 @@ module.exports = grammar({
     typeof: ($) =>
       seq(token("#typeof"), "(", choice($.type, $.expression), ")"),
     reverse: ($) =>
-      seq(token("#reverse"), "(", choice($.range, $.step, $.expression), ")"),
-    // #step(first..last, n): every nth value of a range, in for loops.
-    step: ($) => seq(token("#step"), "(", $.range, ",", $.expression, ")"),
+      seq(token("#reverse"), "(", choice($.range, $.expression), ")"),
+    // Exactly one access of an integer type at an address.
+    volatile_load: ($) =>
+      seq(token("#volatile_load"), "(", $.type, ",", $.expression, ")"),
+    volatile_store: ($) =>
+      seq(token("#volatile_store"), "(", $.type, ",", $.expression, ",", $.expression, ")"),
     // #wrapping(e): e's arithmetic wraps instead of overflowing.
     wrapping: ($) => seq(token("#wrapping"), "(", $.expression, ")"),
     // Floating-point operations the hardware has.

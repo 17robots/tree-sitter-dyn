@@ -4,7 +4,9 @@ Imports
 
 use "std/mem"
 use io "std/io"
-use mem "std/mem", "std/strings", out "std/io"
+use mem "std/mem"
+use "std/strings"
+use out "std/io"
 
 --------------------------------------------------------------------------------
 
@@ -22,9 +24,13 @@ use mem "std/mem", "std/strings", out "std/io"
     (use
       (import
         (identifier)
-        (string_))
+        (string_))))
+  (declaration
+    (use
       (import
-        (string_))
+        (string_))))
+  (declaration
+    (use
       (import
         (identifier)
         (string_)))))

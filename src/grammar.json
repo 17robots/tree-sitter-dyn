@@ -205,6 +205,10 @@
                 },
                 {
                   "type": "SYMBOL",
+                  "name": "export_fn"
+                },
+                {
+                  "type": "SYMBOL",
                   "name": "extern_fn"
                 },
                 {
@@ -238,22 +242,6 @@
         {
           "type": "SYMBOL",
           "name": "import"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ","
-              },
-              {
-                "type": "SYMBOL",
-                "name": "import"
-              }
-            ]
-          }
         }
       ]
     },
@@ -1003,6 +991,110 @@
         }
       ]
     },
+    "export_fn": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "export"
+          }
+        },
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "fn"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "link_name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "string_"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "fn_param"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "fn_param"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": ","
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "type"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "block"
+        }
+      ]
+    },
     "extern_fn": {
       "type": "PREC_RIGHT",
       "value": 0,
@@ -1362,7 +1454,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "syscall"
+          "name": "asm"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "volatile_store"
         },
         {
           "type": "SYMBOL",
@@ -1883,10 +1979,6 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "step"
-                },
-                {
-                  "type": "SYMBOL",
                   "name": "reverse"
                 },
                 {
@@ -1950,7 +2042,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "syscall"
+              "name": "asm"
             }
           ]
         }
@@ -2003,7 +2095,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "syscall"
+              "name": "asm"
             }
           ]
         }
@@ -2192,14 +2284,14 @@
         }
       ]
     },
-    "syscall": {
+    "asm": {
       "type": "SEQ",
       "members": [
         {
           "type": "TOKEN",
           "content": {
             "type": "STRING",
-            "value": "#syscall"
+            "value": "#asm"
           }
         },
         {
@@ -2210,41 +2302,37 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "expression"
-                },
-                {
-                  "type": "REPEAT",
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "STRING",
-                        "value": ","
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "expression"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "STRING",
-                      "value": ","
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "string_"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "asm_lines"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ","
             },
             {
               "type": "BLANK"
@@ -2254,6 +2342,26 @@
         {
           "type": "STRING",
           "value": ")"
+        }
+      ]
+    },
+    "asm_lines": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "string_"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
         }
       ]
     },
@@ -2333,6 +2441,10 @@
           {
             "type": "SYMBOL",
             "name": "primitive"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "vector_type"
           }
         ]
       }
@@ -2640,10 +2752,6 @@
           },
           {
             "type": "STRING",
-            "value": "str"
-          },
-          {
-            "type": "STRING",
             "value": "rawptr"
           },
           {
@@ -2653,95 +2761,136 @@
         ]
       }
     },
+    "vector_type": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "u8x16"
+        },
+        {
+          "type": "STRING",
+          "value": "i8x16"
+        },
+        {
+          "type": "STRING",
+          "value": "u16x8"
+        },
+        {
+          "type": "STRING",
+          "value": "i16x8"
+        },
+        {
+          "type": "STRING",
+          "value": "u32x4"
+        },
+        {
+          "type": "STRING",
+          "value": "i32x4"
+        },
+        {
+          "type": "STRING",
+          "value": "u64x2"
+        },
+        {
+          "type": "STRING",
+          "value": "i64x2"
+        },
+        {
+          "type": "STRING",
+          "value": "f32x4"
+        },
+        {
+          "type": "STRING",
+          "value": "f64x2"
+        }
+      ]
+    },
     "fn_type": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "TOKEN",
-            "content": {
-              "type": "STRING",
-              "value": "fn"
-            }
-          },
-          {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
             "type": "STRING",
-            "value": "("
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "fn_type_parameter"
-                  },
-                  {
-                    "type": "REPEAT",
-                    "content": {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "STRING",
-                          "value": ","
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "fn_type_parameter"
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "type": "CHOICE",
+            "value": "fn"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "fn_type_parameter"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
                     "members": [
                       {
                         "type": "STRING",
                         "value": ","
                       },
                       {
-                        "type": "BLANK"
+                        "type": "SYMBOL",
+                        "name": "fn_type_parameter"
                       }
                     ]
                   }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "STRING",
-            "value": ")"
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "fallible_type"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "type"
-                  }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": ","
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "fallible_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "type"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
     },
     "fn_type_parameter": {
       "type": "SEQ",
@@ -2842,7 +2991,15 @@
         },
         {
           "type": "SYMBOL",
-          "name": "syscall"
+          "name": "asm"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "volatile_load"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "volatile_store"
         }
       ]
     },
@@ -2969,6 +3126,10 @@
           {
             "type": "SYMBOL",
             "name": "typeof"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "volatile_load"
           }
         ]
       }
@@ -3989,10 +4150,6 @@
             },
             {
               "type": "SYMBOL",
-              "name": "step"
-            },
-            {
-              "type": "SYMBOL",
               "name": "expression"
             }
           ]
@@ -4003,14 +4160,14 @@
         }
       ]
     },
-    "step": {
+    "volatile_load": {
       "type": "SEQ",
       "members": [
         {
           "type": "TOKEN",
           "content": {
             "type": "STRING",
-            "value": "#step"
+            "value": "#volatile_load"
           }
         },
         {
@@ -4019,7 +4176,47 @@
         },
         {
           "type": "SYMBOL",
-          "name": "range"
+          "name": "type"
+        },
+        {
+          "type": "STRING",
+          "value": ","
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "volatile_store": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "#volatile_store"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "type"
+        },
+        {
+          "type": "STRING",
+          "value": ","
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
         },
         {
           "type": "STRING",
@@ -4716,6 +4913,13 @@
     [
       "array_type",
       "array_literal"
+    ],
+    [
+      "fn_type"
+    ],
+    [
+      "fallible_type",
+      "fn_type"
     ]
   ],
   "precedences": [],
@@ -4735,6 +4939,50 @@
       {
         "type": "STRING",
         "value": "packed"
+      },
+      {
+        "type": "STRING",
+        "value": "nocopy"
+      },
+      {
+        "type": "STRING",
+        "value": "u8x16"
+      },
+      {
+        "type": "STRING",
+        "value": "i8x16"
+      },
+      {
+        "type": "STRING",
+        "value": "u16x8"
+      },
+      {
+        "type": "STRING",
+        "value": "i16x8"
+      },
+      {
+        "type": "STRING",
+        "value": "u32x4"
+      },
+      {
+        "type": "STRING",
+        "value": "i32x4"
+      },
+      {
+        "type": "STRING",
+        "value": "u64x2"
+      },
+      {
+        "type": "STRING",
+        "value": "i64x2"
+      },
+      {
+        "type": "STRING",
+        "value": "f32x4"
+      },
+      {
+        "type": "STRING",
+        "value": "f64x2"
       }
     ]
   }

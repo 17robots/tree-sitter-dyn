@@ -28,57 +28,6 @@ fn hash(value: u64) u64 {
                   (identifier))
                 (number_)))
             (number_)))))))
-
-================================================================================
-Stepped ranges
-================================================================================
-
-fn f() {
-  for i in #step(0..10, 3) {
-    total += i
-  }
-  for i in #reverse(#step(0..=10, 5)) {
-    total += i
-  }
-}
-
---------------------------------------------------------------------------------
-
-(source_file
-  (declaration
-    (fn
-      (identifier)
-      (block
-        (for_
-          (for_condition
-            (identifier)
-            (step
-              (range
-                (number_)
-                (number_))
-              (number_)))
-          (block
-            (assignment
-              (primary
-                (identifier))
-              (primary
-                (identifier)))))
-        (for_
-          (for_condition
-            (identifier)
-            (reverse
-              (step
-                (range
-                  (number_)
-                  (number_))
-                (number_))))
-          (block
-            (assignment
-              (primary
-                (identifier))
-              (primary
-                (identifier)))))))))
-
 ================================================================================
 Floating-point builtins
 ================================================================================

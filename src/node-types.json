@@ -16,6 +16,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -76,10 +80,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -93,6 +93,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -119,6 +127,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -179,10 +191,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -192,6 +200,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -215,6 +231,10 @@
           },
           {
             "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "asm",
             "named": true
           },
           {
@@ -278,10 +298,6 @@
             "named": true
           },
           {
-            "type": "syscall",
-            "named": true
-          },
-          {
             "type": "try_",
             "named": true
           },
@@ -291,6 +307,14 @@
           },
           {
             "type": "unary_prefix",
+            "named": true
+          },
+          {
+            "type": "volatile_load",
+            "named": true
+          },
+          {
+            "type": "volatile_store",
             "named": true
           },
           {
@@ -312,7 +336,7 @@
     }
   },
   {
-    "type": "assignment",
+    "type": "asm",
     "named": true,
     "fields": {},
     "children": {
@@ -325,6 +349,14 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "asm_lines",
           "named": true
         },
         {
@@ -388,7 +420,125 @@
           "named": true
         },
         {
-          "type": "syscall",
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "asm_lines",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "string_",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "assignment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "align",
+          "named": true
+        },
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "limit",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "offset",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "size",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
           "named": true
         },
         {
@@ -401,6 +551,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -427,6 +585,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -487,10 +649,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -500,6 +658,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -517,6 +683,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "asm",
+          "named": true
+        },
         {
           "type": "assignment",
           "named": true
@@ -586,10 +756,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -599,6 +765,10 @@
         },
         {
           "type": "variable",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         }
       ]
@@ -643,6 +813,10 @@
           },
           {
             "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "asm",
             "named": true
           },
           {
@@ -710,10 +884,6 @@
             "named": true
           },
           {
-            "type": "syscall",
-            "named": true
-          },
-          {
             "type": "try_",
             "named": true
           },
@@ -723,6 +893,14 @@
           },
           {
             "type": "unary_prefix",
+            "named": true
+          },
+          {
+            "type": "volatile_load",
+            "named": true
+          },
+          {
+            "type": "volatile_store",
             "named": true
           },
           {
@@ -777,6 +955,10 @@
           "named": true
         },
         {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
           "type": "wrapping",
           "named": true
         }
@@ -797,6 +979,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -864,10 +1050,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -877,6 +1059,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -927,6 +1117,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -994,10 +1188,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -1007,6 +1197,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -1030,6 +1228,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -1093,10 +1295,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -1110,6 +1308,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -1144,6 +1350,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -1211,10 +1421,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -1224,6 +1430,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -1296,6 +1510,10 @@
           "named": true
         },
         {
+          "type": "export_fn",
+          "named": true
+        },
+        {
           "type": "extern_fn",
           "named": true
         },
@@ -1339,6 +1557,10 @@
       "required": true,
       "types": [
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "assignment",
           "named": true
         },
@@ -1368,10 +1590,6 @@
         },
         {
           "type": "panic",
-          "named": true
-        },
-        {
-          "type": "syscall",
           "named": true
         }
       ]
@@ -1444,6 +1662,10 @@
             "named": true
           },
           {
+            "type": "asm",
+            "named": true
+          },
+          {
             "type": "binary",
             "named": true
           },
@@ -1504,10 +1726,6 @@
             "named": true
           },
           {
-            "type": "syscall",
-            "named": true
-          },
-          {
             "type": "try_",
             "named": true
           },
@@ -1517,6 +1735,14 @@
           },
           {
             "type": "unary_prefix",
+            "named": true
+          },
+          {
+            "type": "volatile_load",
+            "named": true
+          },
+          {
+            "type": "volatile_store",
             "named": true
           },
           {
@@ -1565,6 +1791,10 @@
       "required": true,
       "types": [
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "assignment",
           "named": true
         },
@@ -1595,9 +1825,49 @@
         {
           "type": "panic",
           "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "export_fn",
+    "named": true,
+    "fields": {
+      "link_name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
         },
         {
-          "type": "syscall",
+          "type": "fn_param",
+          "named": true
+        },
+        {
+          "type": "type",
           "named": true
         }
       ]
@@ -1700,6 +1970,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -1760,10 +2034,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -1773,6 +2043,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -1850,6 +2128,10 @@
           "named": true
         },
         {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
           "type": "wrapping",
           "named": true
         }
@@ -1885,6 +2167,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -1948,10 +2234,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -1961,6 +2243,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -2142,6 +2432,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -2206,19 +2500,11 @@
           "named": true
         },
         {
-          "type": "step",
-          "named": true
-        },
-        {
           "type": "string_",
           "named": true
         },
         {
           "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "syscall",
           "named": true
         },
         {
@@ -2235,6 +2521,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -2303,6 +2597,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -2363,10 +2661,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -2376,6 +2670,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -2399,6 +2701,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -2470,10 +2776,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -2483,6 +2785,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -2535,6 +2845,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -2595,10 +2909,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -2608,6 +2918,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -2634,6 +2952,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -2694,10 +3016,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -2707,6 +3025,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -2798,6 +3124,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -2858,10 +3188,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -2871,6 +3197,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -2927,6 +3261,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -2987,10 +3325,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -3000,6 +3334,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -3092,6 +3434,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -3152,10 +3498,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -3165,6 +3507,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -3191,6 +3541,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -3251,10 +3605,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -3264,6 +3614,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -3287,6 +3645,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -3346,19 +3708,11 @@
           "named": true
         },
         {
-          "type": "step",
-          "named": true
-        },
-        {
           "type": "string_",
           "named": true
         },
         {
           "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "syscall",
           "named": true
         },
         {
@@ -3371,6 +3725,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -3394,6 +3756,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -3457,10 +3823,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -3474,6 +3836,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -3528,6 +3898,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -3588,10 +3962,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -3604,106 +3974,11 @@
           "named": true
         },
         {
-          "type": "wrapping",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "step",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "align",
+          "type": "volatile_load",
           "named": true
         },
         {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "binary",
-          "named": true
-        },
-        {
-          "type": "bool_",
-          "named": true
-        },
-        {
-          "type": "catch_",
-          "named": true
-        },
-        {
-          "type": "char_",
-          "named": true
-        },
-        {
-          "type": "float_op",
-          "named": true
-        },
-        {
-          "type": "limit",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "null_",
-          "named": true
-        },
-        {
-          "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
-          "named": true
-        },
-        {
-          "type": "pointer_slice",
-          "named": true
-        },
-        {
-          "type": "primary",
-          "named": true
-        },
-        {
-          "type": "range",
-          "named": true
-        },
-        {
-          "type": "size",
-          "named": true
-        },
-        {
-          "type": "string_",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "syscall",
-          "named": true
-        },
-        {
-          "type": "try_",
-          "named": true
-        },
-        {
-          "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "unary_prefix",
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -3798,6 +4073,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -3862,10 +4141,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -3875,6 +4150,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -3898,6 +4181,10 @@
           },
           {
             "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "asm",
             "named": true
           },
           {
@@ -3961,10 +4248,6 @@
             "named": true
           },
           {
-            "type": "syscall",
-            "named": true
-          },
-          {
             "type": "try_",
             "named": true
           },
@@ -3974,6 +4257,14 @@
           },
           {
             "type": "unary_prefix",
+            "named": true
+          },
+          {
+            "type": "volatile_load",
+            "named": true
+          },
+          {
+            "type": "volatile_store",
             "named": true
           },
           {
@@ -3999,105 +4290,6 @@
     }
   },
   {
-    "type": "syscall",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "align",
-          "named": true
-        },
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "binary",
-          "named": true
-        },
-        {
-          "type": "bool_",
-          "named": true
-        },
-        {
-          "type": "catch_",
-          "named": true
-        },
-        {
-          "type": "char_",
-          "named": true
-        },
-        {
-          "type": "float_op",
-          "named": true
-        },
-        {
-          "type": "limit",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "null_",
-          "named": true
-        },
-        {
-          "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
-          "named": true
-        },
-        {
-          "type": "pointer_slice",
-          "named": true
-        },
-        {
-          "type": "primary",
-          "named": true
-        },
-        {
-          "type": "size",
-          "named": true
-        },
-        {
-          "type": "string_",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "syscall",
-          "named": true
-        },
-        {
-          "type": "try_",
-          "named": true
-        },
-        {
-          "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "wrapping",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "take",
     "named": true,
     "fields": {},
@@ -4114,6 +4306,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -4174,10 +4370,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -4187,6 +4379,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -4247,6 +4447,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -4307,10 +4511,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -4320,6 +4520,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -4367,6 +4575,10 @@
         },
         {
           "type": "union_type",
+          "named": true
+        },
+        {
+          "type": "vector_type",
           "named": true
         }
       ]
@@ -4469,6 +4681,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -4529,10 +4745,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -4546,6 +4758,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -4572,6 +4792,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -4632,10 +4856,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -4645,6 +4865,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -4671,6 +4899,10 @@
           "named": true
         },
         {
+          "type": "asm",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -4731,10 +4963,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -4744,6 +4972,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -4773,7 +5009,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -4797,6 +5033,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -4864,10 +5104,6 @@
           "named": true
         },
         {
-          "type": "syscall",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -4885,6 +5121,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -4931,11 +5175,16 @@
     }
   },
   {
-    "type": "wrapping",
+    "type": "vector_type",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "volatile_load",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -4944,6 +5193,10 @@
         },
         {
           "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
           "named": true
         },
         {
@@ -5007,7 +5260,225 @@
           "named": true
         },
         {
-          "type": "syscall",
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "volatile_store",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "align",
+          "named": true
+        },
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "limit",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "offset",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "size",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "wrapping",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "align",
+          "named": true
+        },
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "limit",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "offset",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "size",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
           "named": true
         },
         {
@@ -5020,6 +5491,14 @@
         },
         {
           "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         },
         {
@@ -5043,6 +5522,10 @@
   },
   {
     "type": "#alignof",
+    "named": false
+  },
+  {
+    "type": "#asm",
     "named": false
   },
   {
@@ -5118,14 +5601,6 @@
     "named": false
   },
   {
-    "type": "#step",
-    "named": false
-  },
-  {
-    "type": "#syscall",
-    "named": false
-  },
-  {
     "type": "#take",
     "named": false
   },
@@ -5139,6 +5614,14 @@
   },
   {
     "type": "#typeof",
+    "named": false
+  },
+  {
+    "type": "#volatile_load",
+    "named": false
+  },
+  {
+    "type": "#volatile_store",
     "named": false
   },
   {
@@ -5351,7 +5834,19 @@
     "named": true
   },
   {
+    "type": "export",
+    "named": false
+  },
+  {
     "type": "extern",
+    "named": false
+  },
+  {
+    "type": "f32x4",
+    "named": false
+  },
+  {
+    "type": "f64x2",
     "named": false
   },
   {
@@ -5368,6 +5863,22 @@
   },
   {
     "type": "for",
+    "named": false
+  },
+  {
+    "type": "i16x8",
+    "named": false
+  },
+  {
+    "type": "i32x4",
+    "named": false
+  },
+  {
+    "type": "i64x2",
+    "named": false
+  },
+  {
+    "type": "i8x16",
     "named": false
   },
   {
@@ -5428,6 +5939,22 @@
   },
   {
     "type": "type",
+    "named": false
+  },
+  {
+    "type": "u16x8",
+    "named": false
+  },
+  {
+    "type": "u32x4",
+    "named": false
+  },
+  {
+    "type": "u64x2",
+    "named": false
+  },
+  {
+    "type": "u8x16",
     "named": false
   },
   {

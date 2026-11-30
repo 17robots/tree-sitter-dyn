@@ -11,7 +11,7 @@ fn copy<T>(d: []T, s: []const T) {
 }
 fn dispatch<K>(key: K) u64 {
   case K {
-    str, []u8 => { return key.len }
+    []const u8, []u8 => { return key.len }
     u64, u32 => { return #cast(u64, key) }
     _ => { return 0 }
   }
@@ -20,7 +20,7 @@ fn main() {
   n := push<Node>(&arena)
   b := push<u8>(&arena)
   p := push<*Node>(&arena)
-  s := push<str>(&arena)
+  s := push<[]const u8>(&arena)
   f := min<u32>
   slot := Slot<i32>.Full(7)
 }
@@ -125,7 +125,9 @@ fn main() {
             (identifier))
           (case_arm
             (type_pattern
-              (primitive))
+              (array_type
+                (type
+                  (primitive))))
             (type
               (array_type
                 (type
@@ -206,7 +208,9 @@ fn main() {
                 (generic_instantiation
                   (identifier)
                   (type
-                    (primitive))))
+                    (array_type
+                      (type
+                        (primitive))))))
               call_args: (unary_prefix
                 (primary
                   (identifier))))))
