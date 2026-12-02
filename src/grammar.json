@@ -189,7 +189,23 @@
               "members": [
                 {
                   "type": "SYMBOL",
+                  "name": "align_attribute"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
                   "name": "const_variable"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "thread_local_variable"
                 },
                 {
                   "type": "SYMBOL",
@@ -226,6 +242,30 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "align_attribute": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "align"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
@@ -334,6 +374,22 @@
           "content": {
             "type": "STRING",
             "value": "const"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "variable"
+        }
+      ]
+    },
+    "thread_local_variable": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "thread_local"
           }
         },
         {
@@ -452,11 +508,23 @@
           ]
         },
         {
-          "type": "TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "struct"
-          }
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "TOKEN",
+              "content": {
+                "type": "STRING",
+                "value": "struct"
+              }
+            },
+            {
+              "type": "TOKEN",
+              "content": {
+                "type": "STRING",
+                "value": "union"
+              }
+            }
+          ]
         },
         {
           "type": "SYMBOL",
@@ -593,6 +661,31 @@
         {
           "type": "SYMBOL",
           "name": "type_qualifier"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ":"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "bit_width",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "CHOICE",
@@ -2716,6 +2809,10 @@
           },
           {
             "type": "STRING",
+            "value": "i128"
+          },
+          {
+            "type": "STRING",
             "value": "u8"
           },
           {
@@ -2729,6 +2826,14 @@
           {
             "type": "STRING",
             "value": "u64"
+          },
+          {
+            "type": "STRING",
+            "value": "u128"
+          },
+          {
+            "type": "STRING",
+            "value": "f16"
           },
           {
             "type": "STRING",
@@ -2803,6 +2908,22 @@
         {
           "type": "STRING",
           "value": "f64x2"
+        },
+        {
+          "type": "STRING",
+          "value": "u32x8"
+        },
+        {
+          "type": "STRING",
+          "value": "i32x8"
+        },
+        {
+          "type": "STRING",
+          "value": "f32x8"
+        },
+        {
+          "type": "STRING",
+          "value": "f64x4"
         }
       ]
     },
@@ -4983,6 +5104,22 @@
       {
         "type": "STRING",
         "value": "f64x2"
+      },
+      {
+        "type": "STRING",
+        "value": "u32x8"
+      },
+      {
+        "type": "STRING",
+        "value": "i32x8"
+      },
+      {
+        "type": "STRING",
+        "value": "f32x8"
+      },
+      {
+        "type": "STRING",
+        "value": "f64x4"
       }
     ]
   }

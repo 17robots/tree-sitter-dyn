@@ -1,0 +1,81 @@
+================================================================================
+Aligned union, packed bitfields, wide scalars, thread_local, and SIMD vectors
+================================================================================
+
+pub align(64) union Packet {
+  raw: u128,
+  signed: i128,
+  half: f16,
+  vec128: f32x4,
+  vec256: f64x4,
+}
+
+packed struct Header {
+  version: u8 : 4,
+  flags: u8 : 4,
+  len: u16 : 12,
+}
+
+thread_local counter: u64 = 0
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (align_attribute
+      (number_))
+    (struct
+      (identifier)
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (vector_type))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (vector_type))))))
+  (declaration
+    (struct
+      (identifier)
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive)))
+        bit_width: (number_))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive)))
+        bit_width: (number_))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive)))
+        bit_width: (number_))))
+  (declaration
+    (thread_local_variable
+      (variable
+        (identifier)
+        (type
+          (primitive))
+        (number_)))))
