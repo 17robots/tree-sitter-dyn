@@ -28,7 +28,7 @@
 (call (primary (generic_instantiation (field_access (identifier) @function))))
 
 ; keyword
-[ "const" "defer" "distinct" "enum" "errdefer" "export" "extern" "fn" "nocopy" "packed" "pub" "struct" "type" "use" ] @keyword
+[ "align" "const" "defer" "distinct" "enum" "errdefer" "export" "extern" "fn" "nocopy" "packed" "pub" "struct" "thread_local" "type" "union" "use" ] @keyword
 
 [ "case" "catch" "else" "if" ] @keyword.control.conditional
 [ "#link" "#target" ] @keyword.directive

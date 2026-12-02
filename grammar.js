@@ -39,6 +39,10 @@ module.exports = grammar({
       "i64x2",
       "f32x4",
       "f64x2",
+      "u32x8",
+      "i32x8",
+      "f32x8",
+      "f64x4",
     ],
   },
   // Pure choices would appear in every tree only as wrapper nodes. Inlining
@@ -75,8 +79,10 @@ module.exports = grammar({
         $.static_assert,
         seq(
           optional(token("pub")),
+          optional($.align_attribute),
           choice(
             $.const_variable,
+            $.thread_local_variable,
             $.struct,
             $.enum,
             $.fn,
@@ -88,6 +94,7 @@ module.exports = grammar({
           ),
         ),
       ),
+    align_attribute: ($) => seq(token("align"), "(", $.expression, ")"),
     // One module per use.
     use: ($) => seq(token("use"), $.import),
     import: ($) =>
@@ -102,6 +109,7 @@ module.exports = grammar({
         ),
       ),
     const_variable: ($) => seq(token("const"), $.variable),
+    thread_local_variable: ($) => seq(token("thread_local"), $.variable),
     type_alias: ($) =>
       seq(
         optional(token("distinct")),
@@ -118,7 +126,7 @@ module.exports = grammar({
             seq(token("packed"), optional(token("nocopy"))),
           ),
         ),
-        token("struct"),
+        choice(token("struct"), token("union")),
         $.identifier,
         optional(seq("<", commaSep1($.type_parameter), ">")),
         "{",
@@ -131,6 +139,7 @@ module.exports = grammar({
         $.identifier,
         repeat(seq(",", $.identifier)),
         $.type_qualifier,
+        optional(seq(":", field("bit_width", $.expression))),
         optional(seq("=", field("default", $.expression))),
       ),
     enum: ($) =>
@@ -369,10 +378,13 @@ module.exports = grammar({
           "i16",
           "i32",
           "i64",
+          "i128",
           "u8",
           "u16",
           "u32",
           "u64",
+          "u128",
+          "f16",
           "f32",
           "f64",
           "isize",
@@ -382,9 +394,9 @@ module.exports = grammar({
           "any",
         ),
       ),
-    // Reserved for 128-bit vector types; core/simd provides vectors today.
+    // Built-in 128-bit and 256-bit SIMD vector primitive types.
     vector_type: (_) =>
-      choice("u8x16", "i8x16", "u16x8", "i16x8", "u32x4", "i32x4", "u64x2", "i64x2", "f32x4", "f64x2"),
+      choice("u8x16", "i8x16", "u16x8", "i16x8", "u32x4", "i32x4", "u64x2", "i64x2", "f32x4", "f64x2", "u32x8", "i32x8", "f32x8", "f64x4"),
     // No precedence on the result: a global of function type followed by a
     // fn declaration parses both ways until the next token decides.
     fn_type: ($) =>
