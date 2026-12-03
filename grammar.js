@@ -23,9 +23,34 @@ module.exports = grammar({
   extras: ($) => [/\s/, $.comment],
   word: ($) => $.identifier,
   // Words that cannot be names. The compiler also reserves union, which
-  // declares nothing and so has no token here.
+  // declares nothing and so has no token here. Statement and declaration
+  // keywords stay keywords too, so unfinished code such as `x := a +` does
+  // not take the next line's `if` or `return` as a name. Member names (the
+  // member set) may be any word, as in `set.continue` or `case: u8`.
   reserved: {
     global: (_) => [
+      "if",
+      "else",
+      "for",
+      "in",
+      "return",
+      "fail",
+      "try",
+      "catch",
+      "defer",
+      "errdefer",
+      "break",
+      "continue",
+      "case",
+      "fn",
+      "struct",
+      "enum",
+      "const",
+      "use",
+      "pub",
+      "extern",
+      "export",
+      "thread_local",
       "distinct",
       "packed",
       "nocopy",
@@ -44,6 +69,7 @@ module.exports = grammar({
       "f32x8",
       "f64x4",
     ],
+    member: (_) => [],
   },
   // Pure choices would appear in every tree only as wrapper nodes. Inlining
   // them removes about a third of all nodes without changing what parses.
@@ -137,8 +163,8 @@ module.exports = grammar({
     type_parameter: ($) => $.identifier,
     struct_member: ($) =>
       seq(
-        $.identifier,
-        repeat(seq(",", $.identifier)),
+        reserved("member", $.identifier),
+        repeat(seq(",", reserved("member", $.identifier))),
         $.type_qualifier,
         optional(seq(":", field("bit_width", $.expression))),
         optional(seq("=", field("default", $.expression))),
@@ -154,7 +180,7 @@ module.exports = grammar({
         "}",
       ),
     enum_member: ($) =>
-      seq($.identifier, optional(seq("(", $.type, ")")), optional(seq("=", field("value", $.expression)))),
+      seq(reserved("member", $.identifier), optional(seq("(", $.type, ")")), optional(seq("=", field("value", $.expression)))),
     fn: ($) =>
       seq(
         token("fn"),
@@ -370,7 +396,7 @@ module.exports = grammar({
     generic_type: ($) =>
       prec(2, seq($.field_type, "<", commaSep1($.type), ">")),
     field_type: ($) =>
-      prec.right(seq($.identifier, repeat(seq(".", $.identifier)))),
+      prec.right(seq($.identifier, repeat(seq(".", $._member)))),
     array_type: ($) =>
       seq("[", optional(field("length", $.expression)), "]", optional(token("const")), $.type),
     pointer_type: ($) =>
@@ -481,7 +507,7 @@ module.exports = grammar({
         commaSep1($.type),
         ">",
       )),
-    enum_shorthand: ($) => prec(PREC.POSTFIX, seq(".", $.identifier)),
+    enum_shorthand: ($) => prec(PREC.POSTFIX, seq(".", $._member)),
     group: ($) => seq("(", $.expression, ")"),
     binary: ($) =>
       choice(
@@ -515,7 +541,7 @@ module.exports = grammar({
         seq($._postfix_base, "(", field("call_args", commaSep(choice($.expression, $.pointer_binding))), ")"),
       ),
     pointer_binding: ($) => seq("*", $.identifier),
-    field_access: ($) => prec(PREC.POSTFIX, seq($._postfix_base, ".", $.identifier)),
+    field_access: ($) => prec(PREC.POSTFIX, seq($._postfix_base, ".", $._member)),
     index: ($) =>
       prec(
         PREC.POSTFIX,
@@ -591,7 +617,7 @@ module.exports = grammar({
     struct_literal: ($) =>
       choice(
         seq(
-          seq($.identifier, repeat(seq(".", $.identifier))),
+          seq($.identifier, repeat(seq(".", $._member))),
           "{",
           commaSep($.struct_literal_member),
           "}",
@@ -603,7 +629,7 @@ module.exports = grammar({
           "}",
         ),
       ),
-    struct_literal_member: ($) => seq($.identifier, ":", $.expression),
+    struct_literal_member: ($) => seq(reserved("member", $.identifier), ":", $.expression),
     array_literal: ($) => seq("[", commaSep($.expression), "]"),
     bool_: (_) => choice("true", "false"),
     null_: (_) => "nil",
@@ -638,6 +664,10 @@ module.exports = grammar({
         ),
       ),
     identifier: (_) => /[A-Za-z_][A-Za-z0-9_]*/,
+    // A member name follows its dot on the same line, so a dot left at the
+    // end of a line does not take the next line's first word. The lower
+    // precedence keeps that word a keyword during error recovery.
+    _member: ($) => alias(token.immediate(prec(-1, /[A-Za-z_][A-Za-z0-9_]*/)), $.identifier),
     comment: (_) =>
       token(
         choice(

@@ -135,12 +135,14 @@ fn main() {}
     (const_variable
       (variable
         (identifier)
-        (type
-          (primitive))
-        (primary
-          (identifier)))))
-  (ERROR
-    (identifier)))
+        (type_qualifier
+          (type
+            (primitive))))))
+  (ERROR)
+  (declaration
+    (fn
+      (identifier)
+      (block))))
 
 ==================
 For-in over ranges
