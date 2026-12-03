@@ -237,7 +237,10 @@ module.exports = grammar({
     return_: ($) => prec.right(seq(token("return"), optional($.expression))),
     fail_: ($) => prec.right(seq(token("fail"), optional($.expression))),
     continue_: ($) => prec.right(seq(token("continue"), optional(field("label", $.identifier)))),
-    break_: ($) => prec.right(seq(token("break"), optional(field("label", $.identifier)))),
+    // `break name` is a loop label or, in a catch block, a value: the compiler
+    // decides. Any longer expression is `break value`, which ends a catch block.
+    break_: ($) =>
+      prec.right(seq(token("break"), optional(choice(prec(2, field("label", $.identifier)), field("value", $.expression))))),
     if_: ($) => seq(token("if"), $.expression, $.block, optional($.else_)),
     else_: ($) => seq(token("else"), choice($.if_, $.block)),
     case_: ($) =>

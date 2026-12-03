@@ -899,6 +899,108 @@
             "named": true
           }
         ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "align",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "asm",
+            "named": true
+          },
+          {
+            "type": "binary",
+            "named": true
+          },
+          {
+            "type": "bool_",
+            "named": true
+          },
+          {
+            "type": "catch_",
+            "named": true
+          },
+          {
+            "type": "char_",
+            "named": true
+          },
+          {
+            "type": "float_op",
+            "named": true
+          },
+          {
+            "type": "limit",
+            "named": true
+          },
+          {
+            "type": "load",
+            "named": true
+          },
+          {
+            "type": "null_",
+            "named": true
+          },
+          {
+            "type": "number_",
+            "named": true
+          },
+          {
+            "type": "offset",
+            "named": true
+          },
+          {
+            "type": "pointer_slice",
+            "named": true
+          },
+          {
+            "type": "primary",
+            "named": true
+          },
+          {
+            "type": "size",
+            "named": true
+          },
+          {
+            "type": "string_",
+            "named": true
+          },
+          {
+            "type": "struct_literal",
+            "named": true
+          },
+          {
+            "type": "try_",
+            "named": true
+          },
+          {
+            "type": "typeof",
+            "named": true
+          },
+          {
+            "type": "unary_prefix",
+            "named": true
+          },
+          {
+            "type": "volatile_load",
+            "named": true
+          },
+          {
+            "type": "volatile_store",
+            "named": true
+          },
+          {
+            "type": "wrapping",
+            "named": true
+          }
+        ]
       }
     }
   },
