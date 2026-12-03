@@ -1,0 +1,115 @@
+================================================================================
+Break value ends a catch block
+================================================================================
+
+fn sum(texts: []const []const u8) i32 {
+  total: i32 = 0
+  outer: for text in texts {
+    n := parse.value<i32>(text) catch err {
+      if text.len > 9 { break outer }
+      break 0
+    }
+    m := parse.value<i32>(text) catch {
+      break n * 2 + 1
+    }
+    total += n + m
+    break
+  }
+  return total
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (fn
+      name: (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (array_type
+              (type
+                (array_type
+                  (type
+                    (primitive))))))))
+      (type
+        (primitive))
+      (block
+        (variable
+          (identifier)
+          (type
+            (primitive))
+          (number_))
+        (for_
+          label: (identifier)
+          (for_condition
+            (identifier)
+            (primary
+              (identifier)))
+          (block
+            (variable
+              (identifier)
+              (catch_
+                (primary
+                  (call
+                    (primary
+                      (generic_instantiation
+                        (field_access
+                          (primary
+                            (identifier))
+                          (identifier))
+                        (type
+                          (primitive))))
+                    call_args: (primary
+                      (identifier))))
+                binding: (identifier)
+                (block
+                  (if_
+                    (binary
+                      (primary
+                        (field_access
+                          (primary
+                            (identifier))
+                          (identifier)))
+                      (number_))
+                    (block
+                      (break_
+                        label: (identifier))))
+                  (break_
+                    value: (number_)))))
+            (variable
+              (identifier)
+              (catch_
+                (primary
+                  (call
+                    (primary
+                      (generic_instantiation
+                        (field_access
+                          (primary
+                            (identifier))
+                          (identifier))
+                        (type
+                          (primitive))))
+                    call_args: (primary
+                      (identifier))))
+                (block
+                  (break_
+                    value: (binary
+                      (binary
+                        (primary
+                          (identifier))
+                        (number_))
+                      (number_))))))
+            (assignment
+              (primary
+                (identifier))
+              (binary
+                (primary
+                  (identifier))
+                (primary
+                  (identifier))))
+            (break_)))
+        (return_
+          (primary
+            (identifier)))))))
