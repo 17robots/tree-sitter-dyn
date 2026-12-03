@@ -1,0 +1,254 @@
+================================================================================
+Member access left open before a statement
+================================================================================
+
+fn f(c: *Counter) {
+  x := c.
+  if c.total > 0 {
+    return
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (fn
+      name: (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (pointer_type
+              (type
+                (field_type
+                  (identifier)))))))
+      (block
+        (variable
+          (identifier)
+          (primary
+            (identifier)))
+        (ERROR)
+        (if_
+          (binary
+            (primary
+              (field_access
+                (primary
+                  (identifier))
+                (identifier)))
+            (number_))
+          (block
+            (return_)))))))
+
+================================================================================
+Operator left open before a loop
+================================================================================
+
+fn f(c: *Counter) {
+  x := c.total +
+  for item in 0..4 {
+  }
+  return
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (fn
+      name: (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (pointer_type
+              (type
+                (field_type
+                  (identifier)))))))
+      (block
+        (variable
+          (identifier)
+          (primary
+            (field_access
+              (primary
+                (identifier))
+              (identifier))))
+        (ERROR)
+        (for_
+          (for_condition
+            (identifier)
+            (range
+              (number_)
+              (number_)))
+          (block))
+        (return_)))))
+
+================================================================================
+Call left open before a return
+================================================================================
+
+fn f() {
+  x := io.println(
+  return
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (fn
+      name: (identifier)
+      (block
+        (variable
+          (identifier)
+          (primary
+            (call
+              (primary
+                (field_access
+                  (primary
+                    (identifier))
+                  (identifier)))
+              (MISSING ")"))))
+        (return_)))))
+
+================================================================================
+Enum shorthand left open before a statement
+================================================================================
+
+fn f() {
+  x := .
+  if a {
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (fn
+      name: (identifier)
+      (block
+        (variable
+          (identifier)
+          (primary
+            (enum_shorthand
+              (MISSING identifier))))
+        (if_
+          (primary
+            (identifier))
+          (block))))))
+
+================================================================================
+Keywords as member names
+================================================================================
+
+struct Set { continue: bool, case: u8, type: u32 }
+enum Op { fn, if }
+fn f(set: Set, regex: *Regex) {
+  if set.continue && regex.case == 1 {
+    regex.case = 2
+  }
+  _ = api.type(handle)
+  _ = .if
+  s := Set{ continue: true, case: 1, type: 2 }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (struct
+      (identifier)
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))))
+  (declaration
+    (enum
+      (identifier)
+      (enum_member
+        (identifier))
+      (enum_member
+        (identifier))))
+  (declaration
+    (fn
+      name: (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (field_type
+              (identifier)))))
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (pointer_type
+              (type
+                (field_type
+                  (identifier)))))))
+      (block
+        (if_
+          (binary
+            (primary
+              (field_access
+                (primary
+                  (identifier))
+                (identifier)))
+            (binary
+              (primary
+                (field_access
+                  (primary
+                    (identifier))
+                  (identifier)))
+              (number_)))
+          (block
+            (assignment
+              (primary
+                (field_access
+                  (primary
+                    (identifier))
+                  (identifier)))
+              (number_))))
+        (assignment
+          (primary
+            (identifier))
+          (primary
+            (call
+              (primary
+                (field_access
+                  (primary
+                    (identifier))
+                  (identifier)))
+              call_args: (primary
+                (identifier)))))
+        (assignment
+          (primary
+            (identifier))
+          (primary
+            (enum_shorthand
+              (identifier))))
+        (variable
+          (identifier)
+          (struct_literal
+            (identifier)
+            (struct_literal_member
+              (identifier)
+              (bool_))
+            (struct_literal_member
+              (identifier)
+              (number_))
+            (struct_literal_member
+              (identifier)
+              (number_))))))))
