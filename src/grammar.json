@@ -1803,7 +1803,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "block"
+              "name": "statement"
             }
           ]
         },
@@ -1850,7 +1850,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "block"
+              "name": "statement"
             }
           ]
         }
@@ -2854,6 +2854,10 @@
           {
             "type": "STRING",
             "value": "bool"
+          },
+          {
+            "type": "STRING",
+            "value": "str"
           },
           {
             "type": "STRING",
@@ -5012,6 +5016,10 @@
     ],
     [
       "block",
+      "primary"
+    ],
+    [
+      "case_arm",
       "primary"
     ],
     [

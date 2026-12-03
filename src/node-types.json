@@ -1192,7 +1192,27 @@
       "required": true,
       "types": [
         {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
           "type": "block",
+          "named": true
+        },
+        {
+          "type": "break_",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_",
           "named": true
         },
         {
@@ -1200,11 +1220,75 @@
           "named": true
         },
         {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "const_variable",
+          "named": true
+        },
+        {
+          "type": "continue_",
+          "named": true
+        },
+        {
+          "type": "defer",
+          "named": true
+        },
+        {
+          "type": "errdefer",
+          "named": true
+        },
+        {
+          "type": "fail_",
+          "named": true
+        },
+        {
+          "type": "for_",
+          "named": true
+        },
+        {
+          "type": "if_",
+          "named": true
+        },
+        {
+          "type": "init",
+          "named": true
+        },
+        {
+          "type": "panic",
+          "named": true
+        },
+        {
+          "type": "return_",
+          "named": true
+        },
+        {
+          "type": "static_assert",
+          "named": true
+        },
+        {
+          "type": "try_",
+          "named": true
+        },
+        {
           "type": "type",
           "named": true
         },
         {
+          "type": "type_alias",
+          "named": true
+        },
+        {
           "type": "type_pattern",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
           "named": true
         }
       ]

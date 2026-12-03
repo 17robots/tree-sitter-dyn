@@ -53,6 +53,7 @@ module.exports = grammar({
     [$.defer, $.primary],
     [$.errdefer, $.primary],
     [$.block, $.primary],
+    [$.case_arm, $.primary],
     [$.block, $.struct_literal],
     [$.field_type, $.primary],
     [$.field_type, $.primary, $.struct_literal],
@@ -243,8 +244,8 @@ module.exports = grammar({
       seq(token("case"), $.expression, "{", repeat($.case_arm), "}"),
     case_arm: ($) =>
       choice(
-        seq($.type_pattern, repeat(seq(",", $.type)), "=>", $.block),
-        seq(choice("_", seq($.case_pattern, repeat(seq(",", $.case_pattern)))), "=>", $.block),
+        seq($.type_pattern, repeat(seq(",", $.type)), "=>", $.statement),
+        seq(choice("_", seq($.case_pattern, repeat(seq(",", $.case_pattern)))), "=>", $.statement),
       ),
     case_pattern: ($) => choice($.range, $.expression),
     // Only spellings that cannot be values; a named type such as Point(p) parses
@@ -390,6 +391,7 @@ module.exports = grammar({
           "isize",
           "usize",
           "bool",
+          "str",
           "rawptr",
           "any",
         ),
