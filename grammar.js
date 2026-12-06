@@ -398,7 +398,7 @@ module.exports = grammar({
     field_type: ($) =>
       prec.right(seq($.identifier, repeat(seq(".", $._member)))),
     array_type: ($) =>
-      seq("[", optional(field("length", $.expression)), "]", optional(token("const")), $.type),
+      seq("[", optional(field("length", choice("_", $.expression))), "]", optional(token("const")), $.type),
     pointer_type: ($) =>
       seq("*", optional(token("const")), $.type),
     primitive: (_) =>

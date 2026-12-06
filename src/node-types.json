@@ -333,6 +333,10 @@
         "required": false,
         "types": [
           {
+            "type": "_",
+            "named": false
+          },
+          {
             "type": "align",
             "named": true
           },

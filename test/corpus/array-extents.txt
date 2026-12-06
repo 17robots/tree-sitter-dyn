@@ -53,3 +53,37 @@ fn main() { local: [2 * mem.KiB]u8 = [] }
               (type
                 (primitive))))
           (array_literal))))))
+
+==================
+Inferred array lengths
+==================
+const Table: [_]i32 = [1, 2, 3]
+fn main() { local: [_]const u8 = [4, 5] }
+---
+
+(source_file
+  (declaration
+    (const_variable
+      (variable
+        (identifier)
+        (type
+          (array_type
+            (type
+              (primitive))))
+        (array_literal
+          (number_)
+          (number_)
+          (number_)))))
+  (declaration
+    (fn
+      (identifier)
+      (block
+        (variable
+          (identifier)
+          (type
+            (array_type
+              (type
+                (primitive))))
+          (array_literal
+            (number_)
+            (number_)))))))
