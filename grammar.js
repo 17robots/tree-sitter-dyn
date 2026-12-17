@@ -54,6 +54,14 @@ module.exports = grammar({
       "distinct",
       "packed",
       "nocopy",
+      "u8x4",
+      "i32x2",
+      "i32x3",
+      "u32x2",
+      "u32x3",
+      "f32x2",
+      "f32x3",
+      "f64x3",
       "u8x16",
       "i8x16",
       "u16x8",
@@ -87,6 +95,14 @@ module.exports = grammar({
     [$.array_type, $.array_literal],
     [$.fn_type],
     [$.fallible_type, $.fn_type],
+    [$.block, $.expr_block],
+    [$.else_, $.if_expr],
+    [$.region_stmt, $.region_config],
+    [$.variable, $.binary],
+    [$.assignment, $.binary],
+    [$.block, $.binary],
+    [$.break_, $.primary],
+    [$.break_, $.primary, $.struct_literal],
   ],
   rules: {
     source_file: ($) =>
@@ -127,12 +143,15 @@ module.exports = grammar({
     import: ($) =>
       seq(optional(field("alias", $.identifier)), field("path", $.string_)),
     variable: ($) =>
-      seq(
-        $.identifier,
-        choice(
-          $.type_qualifier,
-          seq(":", $.type, "=", $.expression),
-          seq(":=", $.expression),
+      prec(
+        PREC.EQUALITY,
+        seq(
+          $.identifier,
+          choice(
+            $.type_qualifier,
+            seq(":", $.type, "=", $.expression),
+            seq(":=", $.expression),
+          ),
         ),
       ),
     const_variable: ($) => seq(token("const"), $.variable),
@@ -160,7 +179,7 @@ module.exports = grammar({
         commaSep($.struct_member),
         "}",
       ),
-    type_parameter: ($) => $.identifier,
+    type_parameter: ($) => seq($.identifier, optional(seq("=", $.type))),
     struct_member: ($) =>
       seq(
         reserved("member", $.identifier),
@@ -190,8 +209,11 @@ module.exports = grammar({
         commaSep(choice($.fn_param, $.variadic_param)),
         ")",
         optional(choice($.fallible_type, $.type)),
+        optional($.region_clause),
         $.block,
       ),
+    region_clause: ($) =>
+      seq(token("in"), token("region"), optional(field("name", $.identifier))),
     // export fn local "symbol"(...): a Dyn function under an exact linker symbol.
     export_fn: ($) =>
       seq(
@@ -246,58 +268,106 @@ module.exports = grammar({
         $.if_,
         $.case_,
         $.for_,
+        $.region_stmt,
+        $.in_stmt,
         $.defer,
         $.errdefer,
-        $.try_,
-        $.catch_,
+        prec(PREC.EQUALITY, $.try_),
+        prec(PREC.EQUALITY, $.catch_),
         $.call,
         $.assignment,
         $.panic,
         $.static_assert,
         $.init,
+        $.clear,
+        $.adopt,
+        $.push,
+        $.delete,
+        $.reserve,
+        $.upsert,
         $.asm,
         $.volatile_store,
         $.type_alias,
+        prec.dynamic(-10, $.block),
+      ),
+    region_stmt: ($) =>
+      seq(
+        token("region"),
+        optional(
+          choice(
+            field("name", $.identifier),
+            field("buffer", $.region_buffer),
+          ),
+        ),
+        optional(
+          seq(
+            "(",
+            commaSep(choice($.region_option, $.expression)),
+            ")",
+          ),
+        ),
         $.block,
       ),
-    return_: ($) => prec.right(seq(token("return"), optional($.expression))),
-    fail_: ($) => prec.right(seq(token("fail"), optional($.expression))),
+    region_buffer: ($) =>
+      seq(
+        $.identifier,
+        "[",
+        choice(
+          $.expression,
+          "..",
+          seq("..", $.expression),
+          seq($.expression, ".."),
+          seq($.expression, "..", $.expression),
+        ),
+        "]",
+      ),
+    region_option: ($) => seq(field("name", $.identifier), ":", $.expression),
+    region_config: ($) =>
+      seq(token("region"), "(", commaSep1($.region_option), ")"),
+    in_stmt: ($) => prec.dynamic(10, seq(token("in"), $.expression, $.block)),
+    return_: ($) => prec.right(PREC.EQUALITY, seq(token("return"), optional($.expression))),
+    fail_: ($) => prec.right(PREC.EQUALITY, seq(token("fail"), optional($.expression))),
     continue_: ($) => prec.right(seq(token("continue"), optional(field("label", $.identifier)))),
     // `break name` is a loop label or, in a catch block, a value: the compiler
     // decides. Any longer expression is `break value`, which ends a catch block.
     break_: ($) =>
-      prec.right(seq(token("break"), optional(choice(prec(2, field("label", $.identifier)), field("value", $.expression))))),
+      prec.right(seq(token("break"), optional(choice(prec.dynamic(2, field("label", $.identifier)), field("value", $.expression))))),
     if_: ($) => seq(token("if"), $.expression, $.block, optional($.else_)),
     else_: ($) => seq(token("else"), choice($.if_, $.block)),
+    expr_block: ($) => seq("{", $.expression, "}"),
+    if_expr: ($) => seq(token("if"), $.expression, choice($.block, $.expr_block), token("else"), choice($.if_expr, $.block, $.expr_block)),
     case_: ($) =>
       seq(token("case"), $.expression, "{", repeat($.case_arm), "}"),
     case_arm: ($) =>
       choice(
-        seq($.type_pattern, repeat(seq(",", $.type)), "=>", $.statement),
-        seq(choice("_", seq($.case_pattern, repeat(seq(",", $.case_pattern)))), "=>", $.statement),
+        seq($.type_pattern, repeat(seq(",", $.type)), "=>", choice($.statement, $.expression)),
+        seq(choice("_", seq($.case_pattern, repeat(seq(",", $.case_pattern)))), "=>", choice($.statement, $.expression)),
       ),
     case_pattern: ($) => choice($.range, $.expression),
     // Only spellings that cannot be values; a named type such as Point(p) parses
     // as a case_pattern, which the compiler resolves to a type.
     type_pattern: ($) =>
       prec(1, seq(
-        choice($.primitive, $.pointer_type, $.array_type, $.fn_type),
+        choice($.primitive, $.pointer_type, $.array_type, $.map_type, $.fn_type),
         optional(seq("(", choice("_", $.identifier), ")")),
       )),
     for_: ($) =>
       seq(optional(seq(field("label", $.identifier), ":")), token("for"), optional($.for_condition), $.block),
     for_condition: ($) =>
       choice(
-        seq(
-          choice(
-            $.identifier,
-            seq($.identifier, ":", $.type),
-            seq("*", $.identifier),
+        prec(
+          1,
+          seq(
+            choice(
+              $.identifier,
+              seq($.identifier, ":", $.type),
+              seq("*", $.identifier),
+            ),
+            // for x, i in xs or for k, *v in m.
+            optional(seq(",", optional("*"), field("index", $.identifier))),
+            token("in"),
+            choice($.range, $.reverse, $.expression),
           ),
-          // for x, i in xs: the element's index.
-          optional(seq(",", field("index", $.identifier))),
-          token("in"),
-          choice($.range, $.reverse, $.expression),
         ),
         $.expression,
       ),
@@ -314,6 +384,12 @@ module.exports = grammar({
           $.for_,
           $.panic,
           $.asm,
+          $.clear,
+          $.adopt,
+          $.push,
+          $.delete,
+          $.reserve,
+          $.upsert,
         ),
       ),
     errdefer: ($) =>
@@ -329,11 +405,17 @@ module.exports = grammar({
           $.for_,
           $.panic,
           $.asm,
+          $.clear,
+          $.adopt,
+          $.push,
+          $.delete,
+          $.reserve,
+          $.upsert,
         ),
       ),
     assignment: ($) =>
       prec(
-        PREC.ASSIGN,
+        PREC.EQUALITY,
         seq(
           $.primary,
           choice(
@@ -378,6 +460,7 @@ module.exports = grammar({
           $.generic_type,
           $.field_type,
           $.array_type,
+          $.map_type,
           $.fn_type,
           $.pointer_type,
           $.primitive,
@@ -398,7 +481,19 @@ module.exports = grammar({
     field_type: ($) =>
       prec.right(seq($.identifier, repeat(seq(".", $._member)))),
     array_type: ($) =>
-      seq("[", optional(field("length", choice("_", $.expression))), "]", optional(token("const")), $.type),
+      choice(
+        seq("[", "..", "]", $.type),
+        seq("[", optional(field("length", choice("_", $.expression))), "]", optional(token("const")), $.type),
+      ),
+    map_type: ($) =>
+      seq(
+        token("map"),
+        "[",
+        $.type,
+        optional(seq(",", $.expression, ",", $.expression)),
+        "]",
+        $.type,
+      ),
     pointer_type: ($) =>
       seq("*", optional(token("const")), $.type),
     primitive: (_) =>
@@ -421,17 +516,26 @@ module.exports = grammar({
           "usize",
           "bool",
           "str",
+          "cstr",
           "rawptr",
           "any",
+          "region",
         ),
       ),
-    // Built-in 128-bit and 256-bit SIMD vector primitive types.
+    // Built-in vector primitive types (math and 128/256-bit SIMD).
     vector_type: (_) =>
-      choice("u8x16", "i8x16", "u16x8", "i16x8", "u32x4", "i32x4", "u64x2", "i64x2", "f32x4", "f64x2", "u32x8", "i32x8", "f32x8", "f64x4"),
+      choice("u8x4", "i32x2", "i32x3", "u32x2", "u32x3", "f32x2", "f32x3", "f64x3", "u8x16", "i8x16", "u16x8", "i16x8", "u32x4", "i32x4", "u64x2", "i64x2", "f32x4", "f64x2", "u32x8", "i32x8", "f32x8", "f64x4"),
     // No precedence on the result: a global of function type followed by a
     // fn declaration parses both ways until the next token decides.
     fn_type: ($) =>
-      seq(token("fn"), "(", commaSep($.fn_type_parameter), ")", optional(choice($.fallible_type, $.type))),
+      seq(
+        token("fn"),
+        "(",
+        commaSep($.fn_type_parameter),
+        ")",
+        optional(choice($.fallible_type, $.type)),
+        optional(seq(token("in"), token("region"))),
+      ),
     // Parameter names in a function type are documentation only.
     fn_type_parameter: ($) =>
       seq(optional(seq(field("name", $.identifier), ":")), $.type),
@@ -452,9 +556,13 @@ module.exports = grammar({
         $.float_op,
         $.load,
         $.typeof,
+        $.variants,
+        $.region_config,
         $.asm,
         $.volatile_load,
         $.volatile_store,
+        $.if_expr,
+        $.case_,
       ),
     try_: ($) => prec(PREC.PREFIX, seq(token("try"), $.expression)),
     catch_: ($) =>
@@ -485,12 +593,18 @@ module.exports = grammar({
         $.float_op,
         $.load,
         $.typeof,
+        $.variants,
         $.volatile_load,
       )),
     primary: ($) =>
       choice(
         $.cast,
         $.take,
+        $.alloc,
+        $.clone,
+        $.pop,
+        $.delete,
+        $.upsert,
         $.generic_instantiation,
         $.identifier,
         $.enum_shorthand,
@@ -516,6 +630,7 @@ module.exports = grammar({
           ["&&", PREC.LOGICAL_AND],
           ["==", PREC.EQUALITY],
           ["!=", PREC.EQUALITY],
+          [token("in"), PREC.EQUALITY],
           [">", PREC.RELATIONAL],
           ["<", PREC.RELATIONAL],
           [">=", PREC.RELATIONAL],
@@ -571,6 +686,24 @@ module.exports = grammar({
       seq(token("#offsetof"), "(", $.type, ",", $.identifier, ")"),
     typeof: ($) =>
       seq(token("#typeof"), "(", choice($.type, $.expression), ")"),
+    variants: ($) => seq(token("#variants"), "(", $.type, ")"),
+    alloc: ($) =>
+      seq(
+        token("#alloc"),
+        "(",
+        choice($.type, $.expression),
+        optional(seq(",", $.expression)),
+        ")",
+      ),
+    clear: ($) => seq(token("#clear"), "(", $.expression, ")"),
+    clone: ($) => seq(token("#clone"), "(", $.expression, ")"),
+    adopt: ($) => seq(token("#adopt"), "(", $.expression, ",", $.expression, ")"),
+    push: ($) => seq(token("#push"), "(", $.expression, ",", $.expression, ")"),
+    pop: ($) => seq(token("#pop"), "(", $.expression, ")"),
+    delete: ($) => seq(token("#delete"), "(", $.expression, ",", $.expression, ")"),
+    reserve: ($) => seq(token("#reserve"), "(", $.expression, ",", $.expression, ")"),
+    upsert: ($) =>
+      seq(token("#upsert"), "(", $.expression, ",", $.expression, ",", $.expression, ")"),
     reverse: ($) =>
       seq(token("#reverse"), "(", choice($.range, $.expression), ")"),
     // Exactly one access of an integer type at an address.
@@ -624,6 +757,18 @@ module.exports = grammar({
         ),
         seq(
           field("instance", $.generic_instantiation),
+          "{",
+          commaSep($.struct_literal_member),
+          "}",
+        ),
+        seq(
+          ".",
+          "{",
+          commaSep($.struct_literal_member),
+          "}",
+        ),
+        seq(
+          $.vector_type,
           "{",
           commaSep($.struct_literal_member),
           "}",

@@ -1,0 +1,182 @@
+==================
+Target-typed struct literals, expression if/case, cstr, vectors, and str
+==================
+
+struct Point { x: f32, y: f32 }
+enum Err { Bad }
+
+fn make(flag: bool, name: str, raw: cstr) Point!Err {
+  p: Point = .{ x: 1.0, y: 2.0 }
+  v := f32x3{ x: p.x, y: p.y, z: 3.0 }
+  xy := v.xy
+  scale := if flag { 2.0 } else { 1.0 }
+  code := case name {
+    "ok" => 1
+    _ => 0
+  }
+  if code == 0 { fail .Bad }
+  return .{ x: xy.x * scale, y: xy.y * scale }
+}
+
+fn main() !Err {
+  _ = try make(true, "ok", "hi")
+}
+
+---
+
+(source_file
+  (declaration
+    (struct
+      (identifier)
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))))
+  (declaration
+    (enum
+      (identifier)
+      (enum_member
+        (identifier))))
+  (declaration
+    (fn
+      name: (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (fallible_type
+        (type
+          (field_type
+            (identifier)))
+        (type
+          (field_type
+            (identifier))))
+      (block
+        (variable
+          (identifier)
+          (type
+            (field_type
+              (identifier)))
+          (struct_literal
+            (struct_literal_member
+              (identifier)
+              (number_))
+            (struct_literal_member
+              (identifier)
+              (number_))))
+        (variable
+          (identifier)
+          (struct_literal
+            (vector_type)
+            (struct_literal_member
+              (identifier)
+              (primary
+                (field_access
+                  (primary
+                    (identifier))
+                  (identifier))))
+            (struct_literal_member
+              (identifier)
+              (primary
+                (field_access
+                  (primary
+                    (identifier))
+                  (identifier))))
+            (struct_literal_member
+              (identifier)
+              (number_))))
+        (variable
+          (identifier)
+          (primary
+            (field_access
+              (primary
+                (identifier))
+              (identifier))))
+        (variable
+          (identifier)
+          (if_expr
+            (primary
+              (identifier))
+            (expr_block
+              (number_))
+            (expr_block
+              (number_))))
+        (variable
+          (identifier)
+          (case_
+            (primary
+              (identifier))
+            (case_arm
+              (case_pattern
+                (string_))
+              (number_))
+            (case_arm
+              (number_))))
+        (if_
+          (binary
+            (primary
+              (identifier))
+            (number_))
+          (block
+            (fail_
+              (primary
+                (enum_shorthand
+                  (identifier))))))
+        (return_
+          (struct_literal
+            (struct_literal_member
+              (identifier)
+              (binary
+                (primary
+                  (field_access
+                    (primary
+                      (identifier))
+                    (identifier)))
+                (primary
+                  (identifier))))
+            (struct_literal_member
+              (identifier)
+              (binary
+                (primary
+                  (field_access
+                    (primary
+                      (identifier))
+                    (identifier)))
+                (primary
+                  (identifier)))))))))
+  (declaration
+    (fn
+      name: (identifier)
+      (fallible_type
+        (type
+          (field_type
+            (identifier))))
+      (block
+        (assignment
+          (primary
+            (identifier))
+          (try_
+            (primary
+              (call
+                (primary
+                  (identifier))
+                call_args: (bool_)
+                call_args: (string_)
+                call_args: (string_)))))))))

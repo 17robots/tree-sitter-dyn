@@ -1,0 +1,333 @@
+==================
+Regions, in-blocks, and region-allocating functions
+==================
+
+nocopy struct Doc {
+  mem: region,
+  title: str,
+  alloc_fn: fn(str) str in region,
+}
+
+fn build(name: str) Doc {
+  d := Doc{ mem: region(block: 4096, label: "doc") }
+  in d.mem {
+    d.title = #clone(name)
+  }
+  return #take(&d)
+}
+
+fn scratch_demo(n: usize) []u8 in region out {
+  buf: [64]u8
+  region buf[..] {
+    p := #alloc(u32)
+    p.* = 1
+  }
+  region scratch(from: &out, limit: 1024) {
+    #clear(&scratch)
+    in out {
+      return #alloc([]u8, n)
+    }
+  }
+  region staging {
+    #adopt(&out, &staging)
+  }
+  return #alloc([]u8, n)
+}
+
+---
+
+(source_file
+  (declaration
+    (struct
+      (identifier)
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (fn_type
+              (fn_type_parameter
+                (type
+                  (primitive)))
+              (type
+                (primitive))))))))
+  (declaration
+    (fn
+      name: (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (type
+        (field_type
+          (identifier)))
+      (block
+        (variable
+          (identifier)
+          (struct_literal
+            (identifier)
+            (struct_literal_member
+              (identifier)
+              (region_config
+                (region_option
+                  name: (identifier)
+                  (number_))
+                (region_option
+                  name: (identifier)
+                  (string_))))))
+        (in_stmt
+          (primary
+            (field_access
+              (primary
+                (identifier))
+              (identifier)))
+          (block
+            (assignment
+              (primary
+                (field_access
+                  (primary
+                    (identifier))
+                  (identifier)))
+              (primary
+                (clone
+                  (primary
+                    (identifier)))))))
+        (return_
+          (primary
+            (take
+              (unary_prefix
+                (primary
+                  (identifier)))))))))
+  (declaration
+    (fn
+      name: (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (type
+        (array_type
+          (type
+            (primitive))))
+      (region_clause
+        name: (identifier))
+      (block
+        (variable
+          (identifier)
+          (type_qualifier
+            (type
+              (array_type
+                length: (number_)
+                (type
+                  (primitive))))))
+        (region_stmt
+          buffer: (region_buffer
+            (identifier))
+          (block
+            (variable
+              (identifier)
+              (primary
+                (alloc
+                  (type
+                    (primitive)))))
+            (assignment
+              (primary
+                (unary_postfix
+                  (primary
+                    (identifier))))
+              (number_))))
+        (region_stmt
+          name: (identifier)
+          (region_option
+            name: (identifier)
+            (unary_prefix
+              (primary
+                (identifier))))
+          (region_option
+            name: (identifier)
+            (number_))
+          (block
+            (clear
+              (unary_prefix
+                (primary
+                  (identifier))))
+            (in_stmt
+              (primary
+                (identifier))
+              (block
+                (return_
+                  (primary
+                    (alloc
+                      (type
+                        (array_type
+                          (type
+                            (primitive))))
+                      (primary
+                        (identifier)))))))))
+        (region_stmt
+          name: (identifier)
+          (block
+            (adopt
+              (unary_prefix
+                (primary
+                  (identifier)))
+              (unary_prefix
+                (primary
+                  (identifier))))))
+        (return_
+          (primary
+            (alloc
+              (type
+                (array_type
+                  (type
+                    (primitive))))
+              (primary
+                (identifier)))))))))
+
+==================
+Dynamic arrays, maps, membership, and container builtins
+==================
+
+fn containers(flag: bool) ! {
+  xs: [..]i32
+  #reserve(&xs, 8)
+  #push(&xs, 1)
+  _ = try #pop(&xs)
+  #delete(&xs, 0)
+
+  m: map[str]i32
+  c: map[str, hash_fn, eq_fn]u64
+  #upsert(&m, "a", 0).* += 1
+  if "a" in m && flag {
+    _ = #delete(&m, "a")
+  }
+  for k, *v in m {
+    v.* += 1
+  }
+  _ = c
+}
+
+---
+
+(source_file
+  (declaration
+    (fn
+      name: (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (fallible_type)
+      (block
+        (variable
+          (identifier)
+          (type_qualifier
+            (type
+              (array_type
+                (type
+                  (primitive))))))
+        (reserve
+          (unary_prefix
+            (primary
+              (identifier)))
+          (number_))
+        (push
+          (unary_prefix
+            (primary
+              (identifier)))
+          (number_))
+        (assignment
+          (primary
+            (identifier))
+          (try_
+            (primary
+              (pop
+                (unary_prefix
+                  (primary
+                    (identifier)))))))
+        (delete
+          (unary_prefix
+            (primary
+              (identifier)))
+          (number_))
+        (variable
+          (identifier)
+          (type_qualifier
+            (type
+              (map_type
+                (type
+                  (primitive))
+                (type
+                  (primitive))))))
+        (variable
+          (identifier)
+          (type_qualifier
+            (type
+              (map_type
+                (type
+                  (primitive))
+                (primary
+                  (identifier))
+                (primary
+                  (identifier))
+                (type
+                  (primitive))))))
+        (assignment
+          (primary
+            (unary_postfix
+              (primary
+                (upsert
+                  (unary_prefix
+                    (primary
+                      (identifier)))
+                  (string_)
+                  (number_)))))
+          (number_))
+        (if_
+          (binary
+            (binary
+              (string_)
+              (primary
+                (identifier)))
+            (primary
+              (identifier)))
+          (block
+            (assignment
+              (primary
+                (identifier))
+              (primary
+                (delete
+                  (unary_prefix
+                    (primary
+                      (identifier)))
+                  (string_))))))
+        (for_
+          (for_condition
+            (identifier)
+            index: (identifier)
+            (primary
+              (identifier)))
+          (block
+            (assignment
+              (primary
+                (unary_postfix
+                  (primary
+                    (identifier))))
+              (number_))))
+        (assignment
+          (primary
+            (identifier))
+          (primary
+            (identifier)))))))
