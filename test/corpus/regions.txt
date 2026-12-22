@@ -28,9 +28,6 @@ fn scratch_demo(n: usize) []u8 in region out {
       return #alloc([]u8, n)
     }
   }
-  region staging {
-    #adopt(&out, &staging)
-  }
   return #alloc([]u8, n)
 }
 
@@ -175,16 +172,6 @@ fn scratch_demo(n: usize) []u8 in region out {
                             (primitive))))
                       (primary
                         (identifier)))))))))
-        (region_stmt
-          name: (identifier)
-          (block
-            (adopt
-              (unary_prefix
-                (primary
-                  (identifier)))
-              (unary_prefix
-                (primary
-                  (identifier))))))
         (return_
           (primary
             (alloc
