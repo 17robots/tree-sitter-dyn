@@ -1,5 +1,5 @@
 ==================
-Target-typed struct literals, expression if/case, cstr, vectors, and str
+Target-typed struct literals, statement if/case, cstr, vectors, and str
 ==================
 
 struct Point { x: f32, y: f32 }
@@ -9,10 +9,12 @@ fn make(flag: bool, name: str, raw: cstr) Point!Err {
   p: Point = .{ x: 1.0, y: 2.0 }
   v := f32x3{ x: p.x, y: p.y, z: 3.0 }
   xy := v.xy
-  scale := if flag { 2.0 } else { 1.0 }
-  code := case name {
-    "ok" => 1
-    _ => 0
+  scale: f32 = 1.0
+  if flag { scale = 2.0 }
+  code: i32 = 0
+  case name {
+    "ok" => code = 1
+    _ => code = 0
   }
   if code == 0 { fail .Bad }
   return .{ x: xy.x * scale, y: xy.y * scale }
@@ -111,23 +113,36 @@ fn main() !Err {
               (identifier))))
         (variable
           (identifier)
-          (if_expr
-            (primary
-              (identifier))
-            (expr_block
-              (number_))
-            (expr_block
+          (type
+            (primitive))
+          (number_))
+        (if_
+          (primary
+            (identifier))
+          (block
+            (assignment
+              (primary
+                (identifier))
               (number_))))
         (variable
           (identifier)
-          (case_
-            (primary
-              (identifier))
-            (case_arm
-              (case_pattern
-                (string_))
-              (number_))
-            (case_arm
+          (type
+            (primitive))
+          (number_))
+        (case_
+          (primary
+            (identifier))
+          (case_arm
+            (case_pattern
+              (string_))
+            (assignment
+              (primary
+                (identifier))
+              (number_)))
+          (case_arm
+            (assignment
+              (primary
+                (identifier))
               (number_))))
         (if_
           (binary

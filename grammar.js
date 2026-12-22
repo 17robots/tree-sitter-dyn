@@ -95,14 +95,10 @@ module.exports = grammar({
     [$.array_type, $.array_literal],
     [$.fn_type],
     [$.fallible_type, $.fn_type],
-    [$.block, $.expr_block],
-    [$.else_, $.if_expr],
     [$.region_stmt, $.region_config],
     [$.variable, $.binary],
     [$.assignment, $.binary],
     [$.block, $.binary],
-    [$.break_, $.primary],
-    [$.break_, $.primary, $.struct_literal],
   ],
   rules: {
     source_file: ($) =>
@@ -328,20 +324,16 @@ module.exports = grammar({
     return_: ($) => prec.right(PREC.EQUALITY, seq(token("return"), optional($.expression))),
     fail_: ($) => prec.right(PREC.EQUALITY, seq(token("fail"), optional($.expression))),
     continue_: ($) => prec.right(seq(token("continue"), optional(field("label", $.identifier)))),
-    // `break name` is a loop label or, in a catch block, a value: the compiler
-    // decides. Any longer expression is `break value`, which ends a catch block.
     break_: ($) =>
-      prec.right(seq(token("break"), optional(choice(prec.dynamic(2, field("label", $.identifier)), field("value", $.expression))))),
+      prec.right(seq(token("break"), optional(field("label", $.identifier)))),
     if_: ($) => seq(token("if"), $.expression, $.block, optional($.else_)),
     else_: ($) => seq(token("else"), choice($.if_, $.block)),
-    expr_block: ($) => seq("{", $.expression, "}"),
-    if_expr: ($) => seq(token("if"), $.expression, choice($.block, $.expr_block), token("else"), choice($.if_expr, $.block, $.expr_block)),
     case_: ($) =>
       seq(token("case"), $.expression, "{", repeat($.case_arm), "}"),
     case_arm: ($) =>
       choice(
-        seq($.type_pattern, repeat(seq(",", $.type)), "=>", choice($.statement, $.expression)),
-        seq(choice("_", seq($.case_pattern, repeat(seq(",", $.case_pattern)))), "=>", choice($.statement, $.expression)),
+        seq($.type_pattern, repeat(seq(",", $.type)), "=>", $.statement),
+        seq(choice("_", seq($.case_pattern, repeat(seq(",", $.case_pattern)))), "=>", $.statement),
       ),
     case_pattern: ($) => choice($.range, $.expression),
     // Only spellings that cannot be values; a named type such as Point(p) parses
@@ -561,8 +553,6 @@ module.exports = grammar({
         $.asm,
         $.volatile_load,
         $.volatile_store,
-        $.if_expr,
-        $.case_,
       ),
     try_: ($) => prec(PREC.PREFIX, seq(token("try"), $.expression)),
     catch_: ($) =>
