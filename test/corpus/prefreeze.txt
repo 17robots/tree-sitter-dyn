@@ -1,7 +1,7 @@
 ==================
 Keywords are not names
 ==================
-fn main() { distinct := 1 }
+fn main() { packed := 1 }
 ---
 
 (source_file

@@ -21,23 +21,23 @@
 (fn name: (identifier) @function)
 (extern_fn name: (identifier) @function)
 (export_fn name: (identifier) @function)
-[ "#adopt" "#alignof" "#alloc" "#asm" "#assert" "#bitcast" "#cast" "#ceil" "#clear" "#clone" "#delete" "#floor" "#fma" "#init" "#load" "#max" "#min" "#offsetof" "#panic" "#pop" "#push" "#reserve" "#reverse" "#round" "#sizeof" "#slice" "#sqrt" "#take" "#trunc" "#typeof" "#upsert" "#variants" "#volatile_load" "#volatile_store" "#wrapping" ] @function.builtin
+[ "#alignof" "#alloc" "#asm" "#assert" "#bitcast" "#cast" "#ceil" "#clear" "#clone" "#clz" "#ctz" "#delete" "#floor" "#fma" "#init" "#load" "#max" "#meta" "#metaof" "#min" "#offsetof" "#panic" "#pop" "#popcnt" "#push" "#race_sync" "#reserve" "#round" "#simd_eq" "#simd_le" "#simd_lt" "#simd_max" "#simd_min" "#simd_movemask" "#simd_shuffle" "#sizeof" "#slice" "#sqrt" "#take" "#tie" "#trunc" "#try_alloc" "#typeof" "#upsert" "#variants" "#volatile_load" "#volatile_store" "#wrapping" ] @function.builtin
 (call (primary (identifier) @function))
 (call (primary (field_access (identifier) @function.method)))
 (call (primary (generic_instantiation (identifier) @function)))
 (call (primary (generic_instantiation (field_access (identifier) @function.method))))
 
 ; keyword
-[ "align" "const" "defer" "distinct" "enum" "errdefer" "export" "extern" "fn" "nocopy" "packed" "pub" "struct" "thread_local" "type" "union" "use" ] @keyword
+[ "align" "const" "defer" "enum" "errdefer" "export" "extern" "fn" "nocopy" "packed" "pub" "struct" "thread_local" "type" "union" "use" ] @keyword
 (region_stmt "region" @keyword)
 (region_clause "region" @keyword)
 (region_config "region" @keyword)
 (fn_type "region" @keyword)
 
-[ "case" "catch" "else" "if" ] @keyword.conditional
-[ "#link" "#target" ] @keyword.directive
+[ "case" "#case" "catch" "else" "if" "#if" ] @keyword.conditional
+[ "#link" "#target" (no_race_check_directive) ] @keyword.directive
 [ (break_) (continue_) ] @keyword.control
-[ "for" "in" ] @keyword.repeat
+[ "for" "#for" "in" ] @keyword.repeat
 [ "fail" "return" "try" ] @keyword.return
 
 ; label
@@ -85,6 +85,7 @@
 (struct_literal (identifier) @type)
 (struct_literal instance: (generic_instantiation (identifier) @type))
 (struct_literal instance: (generic_instantiation (field_access (identifier) @type)))
+(meta_attribute (primary (identifier) @type))
 
 ; variable
 (declaration (variable (identifier) @variable))

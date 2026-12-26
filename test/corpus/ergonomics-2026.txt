@@ -7,8 +7,7 @@ enum Err { Bad }
 
 fn make(flag: bool, name: str, raw: cstr) Point!Err {
   p: Point = .{ x: 1.0, y: 2.0 }
-  v := f32x3{ x: p.x, y: p.y, z: 3.0 }
-  xy := v.xy
+  v: f32x4 = [p.x, p.y, 3.0, 4.0]
   scale: f32 = 1.0
   if flag { scale = 2.0 }
   code: i32 = 0
@@ -17,7 +16,7 @@ fn make(flag: bool, name: str, raw: cstr) Point!Err {
     _ => code = 0
   }
   if code == 0 { fail .Bad }
-  return .{ x: xy.x * scale, y: xy.y * scale }
+  return .{ x: v[0] * scale, y: v[1] * scale }
 }
 
 fn main() !Err {
@@ -85,32 +84,21 @@ fn main() !Err {
               (number_))))
         (variable
           (identifier)
-          (struct_literal
-            (vector_type)
-            (struct_literal_member
-              (identifier)
-              (primary
-                (field_access
-                  (primary
-                    (identifier))
-                  (identifier))))
-            (struct_literal_member
-              (identifier)
-              (primary
-                (field_access
-                  (primary
-                    (identifier))
-                  (identifier))))
-            (struct_literal_member
-              (identifier)
-              (number_))))
-        (variable
-          (identifier)
-          (primary
-            (field_access
-              (primary
-                (identifier))
-              (identifier))))
+          (type
+            (vector_type))
+          (array_literal
+            (primary
+              (field_access
+                (primary
+                  (identifier))
+                (identifier)))
+            (primary
+              (field_access
+                (primary
+                  (identifier))
+                (identifier)))
+            (number_)
+            (number_)))
         (variable
           (identifier)
           (type
@@ -160,20 +148,20 @@ fn main() !Err {
               (identifier)
               (binary
                 (primary
-                  (field_access
+                  (index
                     (primary
                       (identifier))
-                    (identifier)))
+                    (number_)))
                 (primary
                   (identifier))))
             (struct_literal_member
               (identifier)
               (binary
                 (primary
-                  (field_access
+                  (index
                     (primary
                       (identifier))
-                    (identifier)))
+                    (number_)))
                 (primary
                   (identifier)))))))))
   (declaration
@@ -195,3 +183,148 @@ fn main() !Err {
                 call_args: (bool_)
                 call_args: (string_)
                 call_args: (string_)))))))))
+
+==================
+Non-capturing inline function literals
+==================
+
+struct Key { a: i32 }
+fn main() {
+  add := fn(x: i32, y: i32) i32 { return x + y }
+  alloc_fn := fn(n: usize) []u8 in region { return #alloc([]u8, n) }
+  v := fn(x: i32) i32 { return x * 2 }(21)
+  m: map[Key, fn(k: Key) u64 { return #cast(u64, k.a) }, fn(a, b: Key) bool { return a.a == b.a }]i32
+}
+
+---
+
+(source_file
+  (declaration
+    (struct
+      (identifier)
+      (struct_member
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))))
+  (declaration
+    (fn
+      name: (identifier)
+      (block
+        (variable
+          (identifier)
+          (fn_literal
+            (fn_param
+              (identifier)
+              (type_qualifier
+                (type
+                  (primitive))))
+            (fn_param
+              (identifier)
+              (type_qualifier
+                (type
+                  (primitive))))
+            (type
+              (primitive))
+            (block
+              (return_
+                (binary
+                  (primary
+                    (identifier))
+                  (primary
+                    (identifier)))))))
+        (variable
+          (identifier)
+          (fn_literal
+            (fn_param
+              (identifier)
+              (type_qualifier
+                (type
+                  (primitive))))
+            (type
+              (array_type
+                (type
+                  (primitive))))
+            (region_clause)
+            (block
+              (return_
+                (primary
+                  (alloc
+                    (type
+                      (array_type
+                        (type
+                          (primitive))))
+                    (primary
+                      (identifier))))))))
+        (variable
+          (identifier)
+          (primary
+            (call
+              (fn_literal
+                (fn_param
+                  (identifier)
+                  (type_qualifier
+                    (type
+                      (primitive))))
+                (type
+                  (primitive))
+                (block
+                  (return_
+                    (binary
+                      (primary
+                        (identifier))
+                      (number_)))))
+              call_args: (number_))))
+        (variable
+          (identifier)
+          (type_qualifier
+            (type
+              (map_type
+                (type
+                  (field_type
+                    (identifier)))
+                (fn_literal
+                  (fn_param
+                    (identifier)
+                    (type_qualifier
+                      (type
+                        (field_type
+                          (identifier)))))
+                  (type
+                    (primitive))
+                  (block
+                    (return_
+                      (primary
+                        (cast
+                          (type
+                            (primitive))
+                          (primary
+                            (field_access
+                              (primary
+                                (identifier))
+                              (identifier))))))))
+                (fn_literal
+                  (fn_param
+                    (identifier)
+                    (identifier)
+                    (type_qualifier
+                      (type
+                        (field_type
+                          (identifier)))))
+                  (type
+                    (primitive))
+                  (block
+                    (return_
+                      (binary
+                        (primary
+                          (field_access
+                            (primary
+                              (identifier))
+                            (identifier)))
+                        (primary
+                          (field_access
+                            (primary
+                              (identifier))
+                            (identifier)))))))
+                (type
+                  (primitive))))))))))

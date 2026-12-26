@@ -127,7 +127,7 @@ use "std/
 Missing const value recovery
 ==================
 const value: i32 =
-fn main() {}
+pub fn main() {}
 ---
 
 (source_file
@@ -175,40 +175,3 @@ fn main() {
               (number_)
               (number_)))
           (block))))))
-
-==================
-For-in over reversed ranges and collections
-==================
-fn main() {
-  for i in #reverse(0..n) {
-  }
-  for *v in #reverse(values) {
-  }
-  reverse := 1
-}
----
-
-(source_file
-  (declaration
-    (fn
-      name: (identifier)
-      (block
-        (for_
-          (for_condition
-            (identifier)
-            (reverse
-              (range
-                (number_)
-                (primary
-                  (identifier)))))
-          (block))
-        (for_
-          (for_condition
-            (identifier)
-            (reverse
-              (primary
-                (identifier))))
-          (block))
-        (variable
-          (identifier)
-          (number_))))))

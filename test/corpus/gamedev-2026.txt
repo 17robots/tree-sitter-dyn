@@ -1,0 +1,249 @@
+================================================================================
+Type constraints, metadata, and hardware SIMD builtins
+================================================================================
+
+#no_race_check
+
+type Float = f32 | f64
+type Health = f32 #meta(Range{ min: 0.0, max: 100.0 })
+
+struct Range { min: f32, max: f32 }
+
+struct Particle #meta(Range{ min: 0.0, max: 1.0 }) {
+  x: f32,
+  hp: Health #meta(Range{ min: 0.0, max: 50.0 }) = 10.0,
+}
+
+enum State #meta(Range{ min: 0.0, max: 1.0 }) {
+  Idle,
+  Active,
+}
+
+fn clamp_send<T: Float & Send, U: struct & #meta(Range)>(v: T, _u: U) T {
+  _ = #metaof(Particle, Range)
+  return v
+}
+
+fn simd_and_arrays(a, b: f32x4, tbl, idx: u8x16) f32 {
+  region r {
+    ps: [..]Particle
+    #reserve(&ps, 16)
+    #push(&ps, Particle{ x: 1.0 })
+    #clear(&ps)
+    _ = #simd_shuffle(tbl, idx)
+    _ = #simd_movemask(#simd_lt(a, b))
+    m := #simd_min(a, b) + #simd_max(a, b)
+    return m[0]
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (no_race_check_directive)
+  (declaration
+    (type_alias
+      (identifier)
+      (type
+        (union_type
+          (type (primitive))
+          (type (primitive))))))
+  (declaration
+    (type_alias
+      (identifier)
+      (type (primitive))
+      (meta_attribute
+        (struct_literal
+          (identifier)
+          (struct_literal_member (identifier) (number_))
+          (struct_literal_member (identifier) (number_))))))
+  (declaration
+    (struct
+      (identifier)
+      (struct_member (identifier) (type_qualifier (type (primitive))))
+      (struct_member (identifier) (type_qualifier (type (primitive))))))
+  (declaration
+    (struct
+      (identifier)
+      (meta_attribute
+        (struct_literal
+          (identifier)
+          (struct_literal_member (identifier) (number_))
+          (struct_literal_member (identifier) (number_))))
+      (struct_member (identifier) (type_qualifier (type (primitive))))
+      (struct_member
+        (identifier)
+        (type_qualifier (type (field_type (identifier))))
+        (meta_attribute
+          (struct_literal
+            (identifier)
+            (struct_literal_member (identifier) (number_))
+            (struct_literal_member (identifier) (number_))))
+        default: (number_))))
+  (declaration
+    (enum
+      (identifier)
+      (meta_attribute
+        (struct_literal
+          (identifier)
+          (struct_literal_member (identifier) (number_))
+          (struct_literal_member (identifier) (number_))))
+      (enum_member (identifier))
+      (enum_member (identifier))))
+  (declaration
+    (fn
+      name: (identifier)
+      (type_parameter
+        (identifier)
+        (type_constraint
+          (type_constraint_and
+            (type_constraint_and
+              (type_constraint_atom (field_type (identifier))))
+            (type_constraint_atom (field_type (identifier))))))
+      (type_parameter
+        (identifier)
+        (type_constraint
+          (type_constraint_and
+            (type_constraint_and
+              (type_constraint_atom))
+            (type_constraint_atom
+              (type (field_type (identifier)))))))
+      (fn_param (identifier) (type_qualifier (type (field_type (identifier)))))
+      (fn_param (identifier) (type_qualifier (type (field_type (identifier)))))
+      (type (field_type (identifier)))
+      (block
+        (assignment
+          (primary (identifier))
+          (metaof
+            (type (field_type (identifier)))
+            (type (field_type (identifier)))))
+        (return_ (primary (identifier))))))
+  (declaration
+    (fn
+      name: (identifier)
+      (fn_param (identifier) (identifier) (type_qualifier (type (vector_type))))
+      (fn_param (identifier) (identifier) (type_qualifier (type (vector_type))))
+      (type (primitive))
+      (block
+        (region_stmt
+          name: (identifier)
+          (block
+            (variable
+              (identifier)
+              (type_qualifier
+                (type (array_type (type (field_type (identifier)))))))
+            (reserve
+              (unary_prefix (primary (identifier)))
+              (number_))
+            (push
+              (unary_prefix (primary (identifier)))
+              (struct_literal
+                (identifier)
+                (struct_literal_member (identifier) (number_))))
+            (clear
+              (unary_prefix (primary (identifier))))
+            (assignment
+              (primary (identifier))
+              (simd_op (primary (identifier)) (primary (identifier))))
+            (assignment
+              (primary (identifier))
+              (simd_op
+                (simd_op (primary (identifier)) (primary (identifier)))))
+            (variable
+              (identifier)
+              (binary
+                (simd_op (primary (identifier)) (primary (identifier)))
+                (simd_op (primary (identifier)) (primary (identifier)))))
+            (return_
+              (primary (index (primary (identifier)) (number_))))))))))
+
+================================================================================
+Smart comptime: #if, #for, #case, .(f), .(v), #meta query, #target expression
+================================================================================
+
+fn comptime_demo<T: struct, E: enum>(x: T, ev: E) i32 {
+  #if #target(pointer_bits: 64) && #meta(T, Range) {
+    #for f, idx in #typeof(T).fields {
+      #if !#meta(f, Range) {
+        _ = x.(f)
+      }
+    }
+  } else {
+    #for i in 0..4 {
+      _ = i
+    }
+  }
+  #case ev {
+    _(p, v) => {
+      #if v.type_id != 0 {
+        _ = p
+      }
+    }
+  }
+  #for v in #typeof(E).variants {
+    _ = E.(v)
+  }
+  return 0
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (fn
+      name: (identifier)
+      (type_parameter
+        (identifier)
+        (type_constraint (type_constraint_and (type_constraint_atom))))
+      (type_parameter
+        (identifier)
+        (type_constraint (type_constraint_and (type_constraint_atom))))
+      (fn_param (identifier) (type_qualifier (type (field_type (identifier)))))
+      (fn_param (identifier) (type_qualifier (type (field_type (identifier)))))
+      (type (primitive))
+      (block
+        (if_
+          (binary
+            (target_directive (target_condition (identifier) (number_)))
+            (metaof (type (field_type (identifier))) (type (field_type (identifier)))))
+          (block
+            (for_
+              (for_condition
+                (identifier)
+                index: (identifier)
+                (primary (field_access (typeof (type (field_type (identifier)))) (identifier))))
+              (block
+                (if_
+                  (unary_prefix
+                    (metaof (type (field_type (identifier))) (type (field_type (identifier)))))
+                  (block
+                    (assignment
+                      (primary (identifier))
+                      (primary (field_access (primary (identifier)) (identifier)))))))))
+          (else_
+            (block
+              (for_
+                (for_condition (identifier) (range (number_) (number_)))
+                (block
+                  (assignment (primary (identifier)) (primary (identifier))))))))
+        (case_
+          (primary (identifier))
+          (case_arm
+            (primary (identifier))
+            (primary (identifier))
+            (block
+              (if_
+                (binary
+                  (primary (field_access (primary (identifier)) (identifier)))
+                  (number_))
+                (block
+                  (assignment (primary (identifier)) (primary (identifier))))))))
+        (for_
+          (for_condition
+            (identifier)
+            (primary (field_access (typeof (type (field_type (identifier)))) (identifier))))
+          (block
+            (assignment
+              (primary (identifier))
+              (primary (field_access (primary (identifier)) (identifier))))))
+        (return_ (number_))))))
