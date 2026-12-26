@@ -6943,6 +6943,10 @@
           "named": true
         },
         {
+          "type": "raw_directive",
+          "named": true
+        },
+        {
           "type": "shebang",
           "named": true
         },
@@ -9801,6 +9805,10 @@
   {
     "type": "pub",
     "named": false
+  },
+  {
+    "type": "raw_directive",
+    "named": true
   },
   {
     "type": "region",

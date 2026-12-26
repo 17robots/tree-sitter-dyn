@@ -37,6 +37,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "raw_directive"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "declaration"
               }
             ]
@@ -164,6 +168,13 @@
       "content": {
         "type": "STRING",
         "value": "#no_race_check"
+      }
+    },
+    "raw_directive": {
+      "type": "TOKEN",
+      "content": {
+        "type": "STRING",
+        "value": "#raw"
       }
     },
     "declaration": {

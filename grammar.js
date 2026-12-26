@@ -94,7 +94,7 @@ module.exports = grammar({
     source_file: ($) =>
       seq(
         optional($.shebang),
-        repeat(choice($.target_directive, $.link_directive, $.no_race_check_directive, $.declaration)),
+        repeat(choice($.target_directive, $.link_directive, $.no_race_check_directive, $.raw_directive, $.declaration)),
       ),
     shebang: (_) => token(seq("#!", /[^\n]*/)),
     target_directive: ($) =>
@@ -103,6 +103,7 @@ module.exports = grammar({
     link_directive: ($) =>
       seq(token("#link"), "(", field("library", $.string_), ")"),
     no_race_check_directive: (_) => token("#no_race_check"),
+    raw_directive: (_) => token("#raw"),
     declaration: ($) =>
       choice(
         $.use,
