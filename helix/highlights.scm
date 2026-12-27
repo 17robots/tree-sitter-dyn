@@ -21,7 +21,7 @@
 (fn name: (identifier) @function)
 (extern_fn name: (identifier) @function)
 (export_fn name: (identifier) @function)
-[ "#alignof" "#alloc" "#asm" "#assert" "#bitcast" "#cast" "#ceil" "#clear" "#clone" "#clz" "#ctz" "#delete" "#floor" "#fma" "#init" "#load" "#max" "#meta" "#metaof" "#min" "#offsetof" "#panic" "#pop" "#popcnt" "#push" "#race_sync" "#reserve" "#round" "#simd_eq" "#simd_le" "#simd_lt" "#simd_max" "#simd_min" "#simd_movemask" "#simd_shuffle" "#sizeof" "#slice" "#sqrt" "#take" "#tie" "#trunc" "#try_alloc" "#typeof" "#upsert" "#variants" "#volatile_load" "#volatile_store" "#wrapping" ] @function.builtin
+[ "#alignof" "#alloc" "#asm" "#assert" "#bitcast" "#cast" "#ceil" "#clear" "#clone" "#clz" "#ctz" "#delete" "#field" "#floor" "#fma" "#init" "#load" "#max" "#meta" "#metaof" "#min" "#offsetof" "#panic" "#pop" "#popcnt" "#push" "#race_sync" "#reserve" "#round" "#simd_eq" "#simd_le" "#simd_lt" "#simd_max" "#simd_min" "#simd_movemask" "#simd_shuffle" "#sizeof" "#slice" "#sqrt" "#take" "#tie" "#trunc" "#try_alloc" "#type" "#typeof" "#upsert" "#variant" "#variants" "#volatile_load" "#volatile_store" "#wrapping" ] @function.builtin
 (call (primary (identifier) @function))
 (call (primary (field_access (identifier) @function)))
 (call (primary (generic_instantiation (identifier) @function)))

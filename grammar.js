@@ -485,6 +485,7 @@ module.exports = grammar({
         $.pointer_type,
         $.primitive,
         $.vector_type,
+        $.type_from_id,
       ),
     type: ($) =>
       prec.right(
@@ -550,6 +551,7 @@ module.exports = grammar({
     // Built-in 128-bit SIMD primitive types.
     vector_type: (_) =>
       choice("u8x16", "i8x16", "u16x8", "i16x8", "u32x4", "i32x4", "u64x2", "i64x2", "f32x4", "f64x2"),
+    type_from_id: ($) => seq(token("#type"), "(", $.expression, ")"),
     // No precedence on the result: a global of function type followed by a
     // fn declaration parses both ways until the next token decides.
     fn_type: ($) =>
@@ -635,6 +637,8 @@ module.exports = grammar({
         $.pop,
         $.delete,
         $.upsert,
+        $.comptime_field,
+        $.comptime_variant,
         $.generic_instantiation,
         $.identifier,
         $.enum_shorthand,
@@ -652,7 +656,7 @@ module.exports = grammar({
         ">",
       )),
     enum_shorthand: ($) =>
-      prec(PREC.POSTFIX, seq(".", choice($._member, seq(token.immediate("("), $.identifier, ")")))),
+      prec(PREC.POSTFIX, seq(".", $._member)),
     group: ($) => seq("(", $.expression, ")"),
     binary: ($) =>
       choice(
@@ -688,7 +692,7 @@ module.exports = grammar({
       ),
     pointer_binding: ($) => seq("*", $.identifier),
     field_access: ($) =>
-      prec(PREC.POSTFIX, seq($._postfix_base, ".", choice($._member, seq(token.immediate("("), $.identifier, ")")))),
+      prec(PREC.POSTFIX, seq($._postfix_base, ".", $._member)),
     index: ($) =>
       prec(
         PREC.POSTFIX,
@@ -718,6 +722,15 @@ module.exports = grammar({
       seq(token("#offsetof"), "(", $.type, ",", $.identifier, ")"),
     typeof: ($) =>
       seq(token("#typeof"), "(", choice($.type, $.expression), ")"),
+    comptime_field: ($) =>
+      seq(token("#field"), "(", $.expression, ",", $.identifier, ")"),
+    comptime_variant: ($) =>
+      seq(
+        token("#variant"),
+        "(",
+        choice(seq($.type, ",", $.identifier), $.identifier),
+        ")",
+      ),
     metaof: ($) =>
       seq(choice(token("#metaof"), token("#meta")), "(", choice($.type, $.expression), ",", $.type, ")"),
     variants: ($) => seq(token("#variants"), "(", $.type, ")"),
