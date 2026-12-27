@@ -158,14 +158,17 @@ fn simd_and_arrays(a, b: f32x4, tbl, idx: u8x16) f32 {
               (primary (index (primary (identifier)) (number_))))))))))
 
 ================================================================================
-Smart comptime: #if, #for, #case, .(f), .(v), #meta query, #target expression
+Smart comptime: #if, #for, #case, #field, #variant, #type, #meta query, #target expression
 ================================================================================
 
 fn comptime_demo<T: struct, E: enum>(x: T, ev: E) i32 {
+  const info := #typeof(T)
   #if #target(pointer_bits: 64) && #meta(T, Range) {
-    #for f, idx in #typeof(T).fields {
+    #for f, idx in info.fields {
       #if !#meta(f, Range) {
-        _ = x.(f)
+        tmp: #type(f.type_id)
+        _ = tmp
+        _ = #field(x, f)
       }
     }
   } else {
@@ -181,7 +184,7 @@ fn comptime_demo<T: struct, E: enum>(x: T, ev: E) i32 {
     }
   }
   #for v in #typeof(E).variants {
-    _ = E.(v)
+    _ = #variant(E, v)
   }
   return 0
 }
@@ -202,6 +205,10 @@ fn comptime_demo<T: struct, E: enum>(x: T, ev: E) i32 {
       (fn_param (identifier) (type_qualifier (type (field_type (identifier)))))
       (type (primitive))
       (block
+        (const_variable
+          (variable
+            (identifier)
+            (typeof (type (field_type (identifier))))))
         (if_
           (binary
             (target_directive (target_condition (identifier) (number_)))
@@ -211,15 +218,24 @@ fn comptime_demo<T: struct, E: enum>(x: T, ev: E) i32 {
               (for_condition
                 (identifier)
                 index: (identifier)
-                (primary (field_access (typeof (type (field_type (identifier)))) (identifier))))
+                (primary (field_access (primary (identifier)) (identifier))))
               (block
                 (if_
                   (unary_prefix
                     (metaof (type (field_type (identifier))) (type (field_type (identifier)))))
                   (block
+                    (variable
+                      (identifier)
+                      (type_qualifier
+                        (type
+                          (type_from_id
+                            (primary (field_access (primary (identifier)) (identifier)))))))
                     (assignment
                       (primary (identifier))
-                      (primary (field_access (primary (identifier)) (identifier)))))))))
+                      (primary (identifier)))
+                    (assignment
+                      (primary (identifier))
+                      (primary (comptime_field (primary (identifier)) (identifier)))))))))
           (else_
             (block
               (for_
@@ -245,5 +261,5 @@ fn comptime_demo<T: struct, E: enum>(x: T, ev: E) i32 {
           (block
             (assignment
               (primary (identifier))
-              (primary (field_access (primary (identifier)) (identifier))))))
+              (primary (comptime_variant (type (field_type (identifier))) (identifier))))))
         (return_ (number_))))))
