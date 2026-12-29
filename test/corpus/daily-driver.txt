@@ -4,7 +4,7 @@ Daily-driver forms
 struct Player { health: i32 = 100, name: []const u8 = "anon" }
 enum(i32) Errno { Ok = 0, NoEnt = 2 }
 fn f(v: any, p: *Player) i32 {
-  #init(p)
+  p.* = .{}
   b := Box<i32>{value: 1}
   if 0 <= b.value && b.value < 10 && (b.value & 1) != 0 { return 1 }
   case v {
@@ -63,9 +63,12 @@ fn f(v: any, p: *Player) i32 {
       (type
         (primitive))
       (block
-        (init
+        (assignment
           (primary
-            (identifier)))
+            (unary_postfix
+              (primary
+                (identifier))))
+          (struct_literal))
         (variable
           (identifier)
           (struct_literal

@@ -191,7 +191,7 @@ Non-capturing inline function literals
 struct Key { a: i32 }
 fn main() {
   add := fn(x: i32, y: i32) i32 { return x + y }
-  alloc_fn := fn(n: usize) []u8 in region { return #alloc([]u8, n) }
+  alloc_fn := fn(n: usize) []u8 in region { return #alloc_many(u8, n) }
   v := fn(x: i32) i32 { return x * 2 }(21)
   m: map[Key, fn(k: Key) u64 { return #cast(u64, k.a) }, fn(a, b: Key) bool { return a.a == b.a }]i32
 }
@@ -249,11 +249,9 @@ fn main() {
             (block
               (return_
                 (primary
-                  (alloc
+                  (alloc_many
                     (type
-                      (array_type
-                        (type
-                          (primitive))))
+                      (primitive))
                     (primary
                       (identifier))))))))
         (variable

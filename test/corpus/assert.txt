@@ -2,7 +2,7 @@
 Compile-time assertions
 ================================================================================
 
-#assert(#sizeof(Header) == 16, "header layout")
+#assert(#typeof(Header).size == 16, "header layout")
 #assert(true)
 
 --------------------------------------------------------------------------------
@@ -11,10 +11,13 @@ Compile-time assertions
   (declaration
     (static_assert
       (binary
-        (size
-          (type
-            (field_type
-              (identifier))))
+        (primary
+          (field_access
+            (typeof
+              (type
+                (field_type
+                  (identifier))))
+            (identifier)))
         (number_))
       (string_)))
   (declaration
@@ -22,23 +25,23 @@ Compile-time assertions
       (bool_))))
 
 ================================================================================
-Field offsets
+Metadata queries
 ================================================================================
 
-#assert(#offsetof(Header, size) == 4)
+#assert(#has_meta(Header, Tag))
 
 --------------------------------------------------------------------------------
 
 (source_file
   (declaration
     (static_assert
-      (binary
-        (offset
-          (type
-            (field_type
-              (identifier)))
-          (identifier))
-        (number_)))))
+      (metaof
+        (type
+          (field_type
+            (identifier)))
+        (type
+          (field_type
+            (identifier)))))))
 
 ================================================================================
 Embedded files

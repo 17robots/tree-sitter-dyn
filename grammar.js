@@ -298,12 +298,12 @@ module.exports = grammar({
         $.assignment,
         $.panic,
         $.static_assert,
-        $.init,
         $.clear,
         $.push,
         $.delete,
+        $.remove,
         $.reserve,
-        $.upsert,
+        $.set,
         $.tie,
         $.race_sync,
         $.asm,
@@ -411,8 +411,9 @@ module.exports = grammar({
           $.clear,
           $.push,
           $.delete,
+          $.remove,
           $.reserve,
-          $.upsert,
+          $.set,
         ),
       ),
     errdefer: ($) =>
@@ -431,8 +432,9 @@ module.exports = grammar({
           $.clear,
           $.push,
           $.delete,
+          $.remove,
           $.reserve,
-          $.upsert,
+          $.set,
         ),
       ),
     assignment: ($) =>
@@ -459,7 +461,6 @@ module.exports = grammar({
     static_assert: ($) =>
       seq(token("#assert"), "(", $.expression, optional(seq(",", $.string_)), ")"),
     panic: ($) => seq(token("#panic"), "(", $.expression, ")"),
-    init: ($) => seq(token("#init"), "(", $.expression, ")"),
     take: ($) => seq(token("#take"), "(", $.expression, ")"),
     // #asm("text {}", operands...) or #asm({ "line" "line" }, operands...).
     asm: ($) =>
@@ -574,10 +575,6 @@ module.exports = grammar({
         $.try_,
         $.catch_,
         $.binary,
-        $.size,
-        $.align,
-        $.limit,
-        $.offset,
         $.pointer_slice,
         $.wrapping,
         $.float_op,
@@ -586,7 +583,6 @@ module.exports = grammar({
         $.typeof,
         $.metaof,
         $.target_directive,
-        $.variants,
         $.region_config,
         $.asm,
         $.volatile_load,
@@ -614,9 +610,6 @@ module.exports = grammar({
         $.string_,
         $.array_literal,
         $.fn_literal,
-        $.size,
-        $.align,
-        $.offset,
         $.pointer_slice,
         $.wrapping,
         $.float_op,
@@ -625,7 +618,6 @@ module.exports = grammar({
         $.typeof,
         $.metaof,
         $.target_directive,
-        $.variants,
         $.volatile_load,
       )),
     primary: ($) =>
@@ -633,10 +625,13 @@ module.exports = grammar({
         $.cast,
         $.take,
         $.alloc,
-        $.clone,
+        $.alloc_many,
         $.pop,
         $.delete,
-        $.upsert,
+        $.remove,
+        $.reserve,
+        $.get,
+        $.set,
         $.comptime_field,
         $.comptime_variant,
         $.generic_instantiation,
@@ -709,17 +704,9 @@ module.exports = grammar({
           "]",
         ),
       ),
-    size: ($) => seq(token("#sizeof"), "(", choice($.type, $.expression), ")"),
-    align: ($) =>
-      seq(token("#alignof"), "(", choice($.type, $.expression), ")"),
-    // #max(T) and #min(T): an integer type's largest and smallest values.
-    limit: ($) =>
-      seq(choice(token("#max"), token("#min")), "(", $.type, ")"),
     load: ($) => seq(token("#load"), "(", $.string_, ")"),
     pointer_slice: ($) =>
       seq(token("#slice"), "(", $.expression, ",", $.expression, ")"),
-    offset: ($) =>
-      seq(token("#offsetof"), "(", $.type, ",", $.identifier, ")"),
     typeof: ($) =>
       seq(token("#typeof"), "(", choice($.type, $.expression), ")"),
     comptime_field: ($) =>
@@ -732,24 +719,33 @@ module.exports = grammar({
         ")",
       ),
     metaof: ($) =>
-      seq(choice(token("#metaof"), token("#meta")), "(", choice($.type, $.expression), ",", $.type, ")"),
-    variants: ($) => seq(token("#variants"), "(", $.type, ")"),
+      seq(choice(token("#metaof"), token("#has_meta"), token("#meta")), "(", choice($.type, $.expression), ",", $.type, ")"),
     alloc: ($) =>
       seq(
         choice(token("#alloc"), token("#try_alloc")),
         "(",
-        choice($.type, $.expression),
-        optional(seq(",", $.expression)),
+        $.type,
+        ")",
+      ),
+    alloc_many: ($) =>
+      seq(
+        choice(token("#alloc_many"), token("#try_alloc_many")),
+        "(",
+        $.type,
+        ",",
+        $.expression,
         ")",
       ),
     clear: ($) => seq(token("#clear"), "(", $.expression, ")"),
-    clone: ($) => seq(token("#clone"), "(", $.expression, ")"),
     push: ($) => seq(token("#push"), "(", $.expression, ",", $.expression, ")"),
     pop: ($) => seq(token("#pop"), "(", $.expression, ")"),
     delete: ($) => seq(token("#delete"), "(", $.expression, ",", $.expression, ")"),
-    reserve: ($) => seq(token("#reserve"), "(", $.expression, ",", $.expression, ")"),
-    upsert: ($) =>
-      seq(token("#upsert"), "(", $.expression, ",", $.expression, ",", $.expression, ")"),
+    remove: ($) => seq(token("#remove"), "(", $.expression, ",", $.expression, ")"),
+    reserve: ($) =>
+      seq(choice(token("#reserve"), token("#try_reserve")), "(", $.expression, ",", $.expression, ")"),
+    get: ($) => seq(token("#get"), "(", $.expression, ",", $.expression, ")"),
+    set: ($) =>
+      seq(token("#set"), "(", $.expression, ",", $.expression, ",", $.expression, ")"),
     tie: ($) => seq(token("#tie"), "(", commaSep1(choice(token("return"), $.expression)), ")"),
     race_sync: ($) => seq(token("#race_sync"), "(", ")"),
     // Exactly one access of an integer type at an address.
@@ -785,7 +781,7 @@ module.exports = grammar({
           token("#simd_shuffle"),
           token("#simd_eq"),
           token("#simd_lt"),
-          token("#simd_le"),
+          token("#simd_lookup"),
           token("#simd_movemask"),
         ),
         "(",

@@ -1,140 +1,5 @@
 [
   {
-    "type": "align",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "align",
-          "named": true
-        },
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "asm",
-          "named": true
-        },
-        {
-          "type": "binary",
-          "named": true
-        },
-        {
-          "type": "bool_",
-          "named": true
-        },
-        {
-          "type": "catch_",
-          "named": true
-        },
-        {
-          "type": "char_",
-          "named": true
-        },
-        {
-          "type": "float_op",
-          "named": true
-        },
-        {
-          "type": "fn_literal",
-          "named": true
-        },
-        {
-          "type": "limit",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "metaof",
-          "named": true
-        },
-        {
-          "type": "null_",
-          "named": true
-        },
-        {
-          "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
-          "named": true
-        },
-        {
-          "type": "pointer_slice",
-          "named": true
-        },
-        {
-          "type": "primary",
-          "named": true
-        },
-        {
-          "type": "region_config",
-          "named": true
-        },
-        {
-          "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
-          "named": true
-        },
-        {
-          "type": "string_",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "target_directive",
-          "named": true
-        },
-        {
-          "type": "try_",
-          "named": true
-        },
-        {
-          "type": "type",
-          "named": true
-        },
-        {
-          "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
-          "named": true
-        },
-        {
-          "type": "volatile_load",
-          "named": true
-        },
-        {
-          "type": "volatile_store",
-          "named": true
-        },
-        {
-          "type": "wrapping",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "align_attribute",
     "named": true,
     "fields": {},
@@ -143,10 +8,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -179,10 +40,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -199,10 +56,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -216,10 +69,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -244,10 +93,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -270,13 +115,24 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
-          "type": "align",
+          "type": "type",
           "named": true
-        },
+        }
+      ]
+    }
+  },
+  {
+    "type": "alloc_many",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
         {
           "type": "array_literal",
           "named": true
@@ -310,10 +166,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -330,10 +182,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -347,10 +195,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -379,10 +223,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -409,10 +249,6 @@
       "required": false,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -445,10 +281,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -465,10 +297,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -482,10 +310,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -510,10 +334,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -542,10 +362,6 @@
           {
             "type": "_",
             "named": false
-          },
-          {
-            "type": "align",
-            "named": true
           },
           {
             "type": "array_literal",
@@ -580,10 +396,6 @@
             "named": true
           },
           {
-            "type": "limit",
-            "named": true
-          },
-          {
             "type": "load",
             "named": true
           },
@@ -600,10 +412,6 @@
             "named": true
           },
           {
-            "type": "offset",
-            "named": true
-          },
-          {
             "type": "pointer_slice",
             "named": true
           },
@@ -617,10 +425,6 @@
           },
           {
             "type": "simd_op",
-            "named": true
-          },
-          {
-            "type": "size",
             "named": true
           },
           {
@@ -645,10 +449,6 @@
           },
           {
             "type": "unary_prefix",
-            "named": true
-          },
-          {
-            "type": "variants",
             "named": true
           },
           {
@@ -686,10 +486,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -726,10 +522,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -746,10 +538,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -763,10 +551,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -791,10 +575,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -836,10 +616,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -872,10 +648,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -892,10 +664,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -909,10 +677,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -937,10 +701,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -967,10 +727,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -1003,10 +759,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -1023,10 +775,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -1040,10 +788,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -1068,10 +812,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -1166,10 +906,6 @@
           "named": true
         },
         {
-          "type": "init",
-          "named": true
-        },
-        {
           "type": "panic",
           "named": true
         },
@@ -1186,11 +922,19 @@
           "named": true
         },
         {
+          "type": "remove",
+          "named": true
+        },
+        {
           "type": "reserve",
           "named": true
         },
         {
           "type": "return_",
+          "named": true
+        },
+        {
+          "type": "set",
           "named": true
         },
         {
@@ -1207,10 +951,6 @@
         },
         {
           "type": "type_alias",
-          "named": true
-        },
-        {
-          "type": "upsert",
           "named": true
         },
         {
@@ -1258,10 +998,6 @@
             "named": false
           },
           {
-            "type": "align",
-            "named": true
-          },
-          {
             "type": "array_literal",
             "named": true
           },
@@ -1294,10 +1030,6 @@
             "named": true
           },
           {
-            "type": "limit",
-            "named": true
-          },
-          {
             "type": "load",
             "named": true
           },
@@ -1311,10 +1043,6 @@
           },
           {
             "type": "number_",
-            "named": true
-          },
-          {
-            "type": "offset",
             "named": true
           },
           {
@@ -1335,10 +1063,6 @@
           },
           {
             "type": "simd_op",
-            "named": true
-          },
-          {
-            "type": "size",
             "named": true
           },
           {
@@ -1366,10 +1090,6 @@
             "named": true
           },
           {
-            "type": "variants",
-            "named": true
-          },
-          {
             "type": "volatile_load",
             "named": true
           },
@@ -1388,10 +1108,6 @@
       "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -1413,10 +1129,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -1429,10 +1141,6 @@
           "named": true
         },
         {
-          "type": "size",
-          "named": true
-        },
-        {
           "type": "string_",
           "named": true
         },
@@ -1442,10 +1150,6 @@
         },
         {
           "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -1467,10 +1171,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -1508,10 +1208,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -1528,10 +1224,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -1545,10 +1237,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -1576,10 +1264,6 @@
           "named": true
         },
         {
-          "type": "variants",
-          "named": true
-        },
-        {
           "type": "volatile_load",
           "named": true
         },
@@ -1602,10 +1286,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -1703,14 +1383,6 @@
           "named": true
         },
         {
-          "type": "init",
-          "named": true
-        },
-        {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -1724,10 +1396,6 @@
         },
         {
           "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
           "named": true
         },
         {
@@ -1763,6 +1431,10 @@
           "named": true
         },
         {
+          "type": "remove",
+          "named": true
+        },
+        {
           "type": "reserve",
           "named": true
         },
@@ -1771,11 +1443,11 @@
           "named": true
         },
         {
-          "type": "simd_op",
+          "type": "set",
           "named": true
         },
         {
-          "type": "size",
+          "type": "simd_op",
           "named": true
         },
         {
@@ -1823,15 +1495,7 @@
           "named": true
         },
         {
-          "type": "upsert",
-          "named": true
-        },
-        {
           "type": "variable",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -1857,10 +1521,6 @@
       "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -1894,10 +1554,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -1911,10 +1567,6 @@
         },
         {
           "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
           "named": true
         },
         {
@@ -1935,10 +1587,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -1966,10 +1614,6 @@
           "named": true
         },
         {
-          "type": "variants",
-          "named": true
-        },
-        {
           "type": "volatile_load",
           "named": true
         },
@@ -1992,10 +1636,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -2029,10 +1669,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -2049,10 +1685,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -2066,10 +1698,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -2098,10 +1726,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -2139,10 +1763,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -2179,10 +1799,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -2199,10 +1815,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -2216,10 +1828,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -2244,10 +1852,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -2289,10 +1893,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -2325,10 +1925,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -2345,10 +1941,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -2362,10 +1954,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -2390,141 +1978,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
-          "named": true
-        },
-        {
-          "type": "volatile_load",
-          "named": true
-        },
-        {
-          "type": "volatile_store",
-          "named": true
-        },
-        {
-          "type": "wrapping",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "clone",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "align",
-          "named": true
-        },
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "asm",
-          "named": true
-        },
-        {
-          "type": "binary",
-          "named": true
-        },
-        {
-          "type": "bool_",
-          "named": true
-        },
-        {
-          "type": "catch_",
-          "named": true
-        },
-        {
-          "type": "char_",
-          "named": true
-        },
-        {
-          "type": "float_op",
-          "named": true
-        },
-        {
-          "type": "fn_literal",
-          "named": true
-        },
-        {
-          "type": "limit",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "metaof",
-          "named": true
-        },
-        {
-          "type": "null_",
-          "named": true
-        },
-        {
-          "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
-          "named": true
-        },
-        {
-          "type": "pointer_slice",
-          "named": true
-        },
-        {
-          "type": "primary",
-          "named": true
-        },
-        {
-          "type": "region_config",
-          "named": true
-        },
-        {
-          "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
-          "named": true
-        },
-        {
-          "type": "string_",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "target_directive",
-          "named": true
-        },
-        {
-          "type": "try_",
-          "named": true
-        },
-        {
-          "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -2550,10 +2003,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -2591,10 +2040,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -2611,10 +2056,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -2628,10 +2069,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -2656,10 +2093,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -2847,11 +2280,15 @@
           "named": true
         },
         {
+          "type": "remove",
+          "named": true
+        },
+        {
           "type": "reserve",
           "named": true
         },
         {
-          "type": "upsert",
+          "type": "set",
           "named": true
         }
       ]
@@ -2865,10 +2302,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -2902,10 +2335,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -2922,10 +2351,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -2939,10 +2364,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -2967,10 +2388,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -3051,10 +2468,6 @@
         "required": false,
         "types": [
           {
-            "type": "align",
-            "named": true
-          },
-          {
             "type": "array_literal",
             "named": true
           },
@@ -3087,10 +2500,6 @@
             "named": true
           },
           {
-            "type": "limit",
-            "named": true
-          },
-          {
             "type": "load",
             "named": true
           },
@@ -3107,10 +2516,6 @@
             "named": true
           },
           {
-            "type": "offset",
-            "named": true
-          },
-          {
             "type": "pointer_slice",
             "named": true
           },
@@ -3124,10 +2529,6 @@
           },
           {
             "type": "simd_op",
-            "named": true
-          },
-          {
-            "type": "size",
             "named": true
           },
           {
@@ -3152,10 +2553,6 @@
           },
           {
             "type": "unary_prefix",
-            "named": true
-          },
-          {
-            "type": "variants",
             "named": true
           },
           {
@@ -3260,11 +2657,15 @@
           "named": true
         },
         {
+          "type": "remove",
+          "named": true
+        },
+        {
           "type": "reserve",
           "named": true
         },
         {
-          "type": "upsert",
+          "type": "set",
           "named": true
         }
       ]
@@ -3403,10 +2804,6 @@
       "required": false,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -3439,10 +2836,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -3459,10 +2852,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -3476,10 +2865,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -3504,10 +2889,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -3549,10 +2930,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -3577,10 +2954,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -3593,10 +2966,6 @@
           "named": true
         },
         {
-          "type": "size",
-          "named": true
-        },
-        {
           "type": "string_",
           "named": true
         },
@@ -3606,10 +2975,6 @@
         },
         {
           "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -3647,10 +3012,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -3683,10 +3044,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -3703,10 +3060,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -3720,10 +3073,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -3748,10 +3097,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -3968,10 +3313,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -4008,10 +3349,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -4025,10 +3362,6 @@
         },
         {
           "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
           "named": true
         },
         {
@@ -4049,10 +3382,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -4081,10 +3410,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -4145,17 +3470,13 @@
     }
   },
   {
-    "type": "group",
+    "type": "get",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -4189,10 +3510,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -4209,10 +3526,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -4226,10 +3539,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -4257,7 +3566,114 @@
           "named": true
         },
         {
-          "type": "variants",
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "group",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "metaof",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "region_config",
+          "named": true
+        },
+        {
+          "type": "simd_op",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "target_directive",
+          "named": true
+        },
+        {
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
           "named": true
         },
         {
@@ -4283,10 +3699,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -4328,10 +3740,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -4348,10 +3756,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -4365,10 +3769,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -4393,10 +3793,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -4449,10 +3845,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -4489,10 +3881,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -4509,10 +3897,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -4526,10 +3910,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -4554,10 +3934,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -4584,10 +3960,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -4620,10 +3992,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -4640,10 +4008,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -4657,10 +4021,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -4688,10 +4048,6 @@
           "named": true
         },
         {
-          "type": "variants",
-          "named": true
-        },
-        {
           "type": "volatile_load",
           "named": true
         },
@@ -4701,152 +4057,6 @@
         },
         {
           "type": "wrapping",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "init",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "align",
-          "named": true
-        },
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "asm",
-          "named": true
-        },
-        {
-          "type": "binary",
-          "named": true
-        },
-        {
-          "type": "bool_",
-          "named": true
-        },
-        {
-          "type": "catch_",
-          "named": true
-        },
-        {
-          "type": "char_",
-          "named": true
-        },
-        {
-          "type": "float_op",
-          "named": true
-        },
-        {
-          "type": "fn_literal",
-          "named": true
-        },
-        {
-          "type": "limit",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "metaof",
-          "named": true
-        },
-        {
-          "type": "null_",
-          "named": true
-        },
-        {
-          "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
-          "named": true
-        },
-        {
-          "type": "pointer_slice",
-          "named": true
-        },
-        {
-          "type": "primary",
-          "named": true
-        },
-        {
-          "type": "region_config",
-          "named": true
-        },
-        {
-          "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
-          "named": true
-        },
-        {
-          "type": "string_",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "target_directive",
-          "named": true
-        },
-        {
-          "type": "try_",
-          "named": true
-        },
-        {
-          "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
-          "named": true
-        },
-        {
-          "type": "volatile_load",
-          "named": true
-        },
-        {
-          "type": "volatile_store",
-          "named": true
-        },
-        {
-          "type": "wrapping",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "limit",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "type",
           "named": true
         }
       ]
@@ -4892,10 +4102,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -4928,10 +4134,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -4948,10 +4150,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -4965,10 +4163,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -4997,10 +4191,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -5027,10 +4217,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -5063,10 +4249,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -5083,10 +4265,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -5100,10 +4278,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -5128,10 +4302,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -5158,10 +4328,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -5194,10 +4360,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -5214,10 +4376,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -5231,10 +4389,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -5263,10 +4417,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -5285,25 +4435,6 @@
     }
   },
   {
-    "type": "offset",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "type",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "panic",
     "named": true,
     "fields": {},
@@ -5311,10 +4442,6 @@
       "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -5348,10 +4475,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -5368,10 +4491,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -5385,10 +4504,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -5413,10 +4528,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -5473,10 +4584,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -5509,10 +4616,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -5529,10 +4632,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -5546,10 +4645,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -5574,10 +4669,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -5619,10 +4710,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -5655,10 +4742,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -5675,10 +4758,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -5692,10 +4771,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -5720,10 +4795,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -5754,15 +4825,15 @@
           "named": true
         },
         {
+          "type": "alloc_many",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
         {
           "type": "cast",
-          "named": true
-        },
-        {
-          "type": "clone",
           "named": true
         },
         {
@@ -5790,6 +4861,10 @@
           "named": true
         },
         {
+          "type": "get",
+          "named": true
+        },
+        {
           "type": "group",
           "named": true
         },
@@ -5806,15 +4881,23 @@
           "named": true
         },
         {
+          "type": "remove",
+          "named": true
+        },
+        {
+          "type": "reserve",
+          "named": true
+        },
+        {
+          "type": "set",
+          "named": true
+        },
+        {
           "type": "take",
           "named": true
         },
         {
           "type": "unary_postfix",
-          "named": true
-        },
-        {
-          "type": "upsert",
           "named": true
         }
       ]
@@ -5828,10 +4911,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -5865,10 +4944,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -5885,10 +4960,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -5902,10 +4973,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -5930,10 +4997,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -5965,10 +5028,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -6001,10 +5060,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -6021,10 +5076,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -6038,10 +5089,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -6069,10 +5116,6 @@
           "named": true
         },
         {
-          "type": "variants",
-          "named": true
-        },
-        {
           "type": "volatile_load",
           "named": true
         },
@@ -6095,10 +5138,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -6136,10 +5175,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -6156,10 +5191,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -6173,10 +5204,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -6201,10 +5228,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -6273,10 +5296,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -6309,10 +5328,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -6329,10 +5344,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -6346,10 +5357,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -6374,10 +5381,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -6425,10 +5428,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -6465,10 +5464,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -6482,10 +5477,6 @@
         },
         {
           "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
           "named": true
         },
         {
@@ -6506,10 +5497,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -6537,7 +5524,114 @@
           "named": true
         },
         {
-          "type": "variants",
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "remove",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "metaof",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "region_config",
+          "named": true
+        },
+        {
+          "type": "simd_op",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "target_directive",
+          "named": true
+        },
+        {
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
           "named": true
         },
         {
@@ -6564,10 +5658,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -6600,10 +5690,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -6620,10 +5706,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -6637,10 +5719,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -6665,10 +5743,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -6695,9 +5769,116 @@
       "required": false,
       "types": [
         {
-          "type": "align",
+          "type": "array_literal",
           "named": true
         },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "metaof",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "region_config",
+          "named": true
+        },
+        {
+          "type": "simd_op",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "target_directive",
+          "named": true
+        },
+        {
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "set",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
         {
           "type": "array_literal",
           "named": true
@@ -6731,10 +5912,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -6751,10 +5928,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -6768,10 +5941,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -6796,10 +5965,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -6826,10 +5991,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -6862,10 +6023,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -6882,10 +6039,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -6899,10 +6052,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -6927,145 +6076,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
-          "named": true
-        },
-        {
-          "type": "volatile_load",
-          "named": true
-        },
-        {
-          "type": "volatile_store",
-          "named": true
-        },
-        {
-          "type": "wrapping",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "size",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "align",
-          "named": true
-        },
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "asm",
-          "named": true
-        },
-        {
-          "type": "binary",
-          "named": true
-        },
-        {
-          "type": "bool_",
-          "named": true
-        },
-        {
-          "type": "catch_",
-          "named": true
-        },
-        {
-          "type": "char_",
-          "named": true
-        },
-        {
-          "type": "float_op",
-          "named": true
-        },
-        {
-          "type": "fn_literal",
-          "named": true
-        },
-        {
-          "type": "limit",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "metaof",
-          "named": true
-        },
-        {
-          "type": "null_",
-          "named": true
-        },
-        {
-          "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
-          "named": true
-        },
-        {
-          "type": "pointer_slice",
-          "named": true
-        },
-        {
-          "type": "primary",
-          "named": true
-        },
-        {
-          "type": "region_config",
-          "named": true
-        },
-        {
-          "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
-          "named": true
-        },
-        {
-          "type": "string_",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "target_directive",
-          "named": true
-        },
-        {
-          "type": "try_",
-          "named": true
-        },
-        {
-          "type": "type",
-          "named": true
-        },
-        {
-          "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -7128,10 +6138,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -7164,10 +6170,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -7184,10 +6186,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -7201,10 +6199,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -7229,10 +6223,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -7335,10 +6325,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -7375,10 +6361,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -7395,10 +6377,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -7412,10 +6390,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -7443,10 +6417,6 @@
           "named": true
         },
         {
-          "type": "variants",
-          "named": true
-        },
-        {
           "type": "volatile_load",
           "named": true
         },
@@ -7469,10 +6439,6 @@
         "multiple": false,
         "required": false,
         "types": [
-          {
-            "type": "align",
-            "named": true
-          },
           {
             "type": "array_literal",
             "named": true
@@ -7506,10 +6472,6 @@
             "named": true
           },
           {
-            "type": "limit",
-            "named": true
-          },
-          {
             "type": "load",
             "named": true
           },
@@ -7526,10 +6488,6 @@
             "named": true
           },
           {
-            "type": "offset",
-            "named": true
-          },
-          {
             "type": "pointer_slice",
             "named": true
           },
@@ -7543,10 +6501,6 @@
           },
           {
             "type": "simd_op",
-            "named": true
-          },
-          {
-            "type": "size",
             "named": true
           },
           {
@@ -7571,10 +6525,6 @@
           },
           {
             "type": "unary_prefix",
-            "named": true
-          },
-          {
-            "type": "variants",
             "named": true
           },
           {
@@ -7620,10 +6570,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -7656,10 +6602,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -7676,10 +6618,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -7693,10 +6631,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -7721,10 +6655,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -7800,10 +6730,6 @@
       "required": false,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -7836,10 +6762,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -7856,10 +6778,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -7873,10 +6791,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -7901,10 +6815,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -7931,10 +6841,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -7967,10 +6873,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -7987,10 +6889,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -8004,10 +6902,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -8032,10 +6926,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -8233,10 +7123,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -8269,10 +7155,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -8289,10 +7171,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -8306,10 +7184,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -8334,10 +7208,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -8437,10 +7307,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -8473,10 +7339,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -8493,10 +7355,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -8510,10 +7368,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -8545,10 +7399,6 @@
           "named": true
         },
         {
-          "type": "variants",
-          "named": true
-        },
-        {
           "type": "volatile_load",
           "named": true
         },
@@ -8571,10 +7421,6 @@
       "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -8608,10 +7454,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -8628,10 +7470,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -8645,10 +7483,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -8673,10 +7507,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -8703,10 +7533,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -8739,10 +7565,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -8759,10 +7581,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -8776,10 +7594,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -8804,10 +7618,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -8841,137 +7651,6 @@
     }
   },
   {
-    "type": "upsert",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "align",
-          "named": true
-        },
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "asm",
-          "named": true
-        },
-        {
-          "type": "binary",
-          "named": true
-        },
-        {
-          "type": "bool_",
-          "named": true
-        },
-        {
-          "type": "catch_",
-          "named": true
-        },
-        {
-          "type": "char_",
-          "named": true
-        },
-        {
-          "type": "float_op",
-          "named": true
-        },
-        {
-          "type": "fn_literal",
-          "named": true
-        },
-        {
-          "type": "limit",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "metaof",
-          "named": true
-        },
-        {
-          "type": "null_",
-          "named": true
-        },
-        {
-          "type": "number_",
-          "named": true
-        },
-        {
-          "type": "offset",
-          "named": true
-        },
-        {
-          "type": "pointer_slice",
-          "named": true
-        },
-        {
-          "type": "primary",
-          "named": true
-        },
-        {
-          "type": "region_config",
-          "named": true
-        },
-        {
-          "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
-          "named": true
-        },
-        {
-          "type": "string_",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "target_directive",
-          "named": true
-        },
-        {
-          "type": "try_",
-          "named": true
-        },
-        {
-          "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
-          "named": true
-        },
-        {
-          "type": "volatile_load",
-          "named": true
-        },
-        {
-          "type": "volatile_store",
-          "named": true
-        },
-        {
-          "type": "wrapping",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "use",
     "named": true,
     "fields": {},
@@ -8994,10 +7673,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -9035,10 +7710,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -9055,10 +7726,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -9072,10 +7739,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -9108,10 +7771,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -9166,21 +7825,6 @@
     }
   },
   {
-    "type": "variants",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "type",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "vector_type",
     "named": true,
     "fields": {}
@@ -9193,10 +7837,6 @@
       "multiple": true,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -9230,10 +7870,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -9250,10 +7886,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -9267,10 +7899,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -9299,10 +7927,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -9329,10 +7953,6 @@
       "required": true,
       "types": [
         {
-          "type": "align",
-          "named": true
-        },
-        {
           "type": "array_literal",
           "named": true
         },
@@ -9365,10 +7985,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -9385,10 +8001,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -9402,10 +8014,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -9437,10 +8045,6 @@
           "named": true
         },
         {
-          "type": "variants",
-          "named": true
-        },
-        {
           "type": "volatile_load",
           "named": true
         },
@@ -9463,10 +8067,6 @@
       "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "align",
-          "named": true
-        },
         {
           "type": "array_literal",
           "named": true
@@ -9500,10 +8100,6 @@
           "named": true
         },
         {
-          "type": "limit",
-          "named": true
-        },
-        {
           "type": "load",
           "named": true
         },
@@ -9520,10 +8116,6 @@
           "named": true
         },
         {
-          "type": "offset",
-          "named": true
-        },
-        {
           "type": "pointer_slice",
           "named": true
         },
@@ -9537,10 +8129,6 @@
         },
         {
           "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "size",
           "named": true
         },
         {
@@ -9565,10 +8153,6 @@
         },
         {
           "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "variants",
           "named": true
         },
         {
@@ -9599,11 +8183,11 @@
     "named": false
   },
   {
-    "type": "#alignof",
+    "type": "#alloc",
     "named": false
   },
   {
-    "type": "#alloc",
+    "type": "#alloc_many",
     "named": false
   },
   {
@@ -9635,10 +8219,6 @@
     "named": false
   },
   {
-    "type": "#clone",
-    "named": false
-  },
-  {
     "type": "#clz",
     "named": false
   },
@@ -9667,11 +8247,15 @@
     "named": false
   },
   {
-    "type": "#if",
+    "type": "#get",
     "named": false
   },
   {
-    "type": "#init",
+    "type": "#has_meta",
+    "named": false
+  },
+  {
+    "type": "#if",
     "named": false
   },
   {
@@ -9683,23 +8267,11 @@
     "named": false
   },
   {
-    "type": "#max",
-    "named": false
-  },
-  {
     "type": "#meta",
     "named": false
   },
   {
     "type": "#metaof",
-    "named": false
-  },
-  {
-    "type": "#min",
-    "named": false
-  },
-  {
-    "type": "#offsetof",
     "named": false
   },
   {
@@ -9723,6 +8295,10 @@
     "named": false
   },
   {
+    "type": "#remove",
+    "named": false
+  },
+  {
     "type": "#reserve",
     "named": false
   },
@@ -9731,11 +8307,15 @@
     "named": false
   },
   {
+    "type": "#set",
+    "named": false
+  },
+  {
     "type": "#simd_eq",
     "named": false
   },
   {
-    "type": "#simd_le",
+    "type": "#simd_lookup",
     "named": false
   },
   {
@@ -9756,10 +8336,6 @@
   },
   {
     "type": "#simd_shuffle",
-    "named": false
-  },
-  {
-    "type": "#sizeof",
     "named": false
   },
   {
@@ -9791,6 +8367,14 @@
     "named": false
   },
   {
+    "type": "#try_alloc_many",
+    "named": false
+  },
+  {
+    "type": "#try_reserve",
+    "named": false
+  },
+  {
     "type": "#type",
     "named": false
   },
@@ -9799,15 +8383,7 @@
     "named": false
   },
   {
-    "type": "#upsert",
-    "named": false
-  },
-  {
     "type": "#variant",
-    "named": false
-  },
-  {
-    "type": "#variants",
     "named": false
   },
   {

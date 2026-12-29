@@ -11,7 +11,7 @@ nocopy struct Doc {
 fn build(name: str) Doc {
   d := Doc{ mem: region(block: 4096, label: "doc") }
   in d.mem {
-    d.title = #clone(name)
+    d.title = mem.clone(name)
   }
   return #take(&d)
 }
@@ -25,10 +25,10 @@ fn scratch_demo(n: usize) []u8 in region out {
   region scratch(from: &out, limit: 1024) {
     #clear(&scratch)
     in out {
-      return #alloc([]u8, n)
+      return #alloc_many(u8, n)
     }
   }
-  return #alloc([]u8, n)
+  return #alloc_many(u8, n)
 }
 
 ---
@@ -96,8 +96,13 @@ fn scratch_demo(n: usize) []u8 in region out {
                     (identifier))
                   (identifier)))
               (primary
-                (clone
+                (call
                   (primary
+                    (field_access
+                      (primary
+                        (identifier))
+                      (identifier)))
+                  call_args: (primary
                     (identifier)))))))
         (return_
           (primary
@@ -165,20 +170,16 @@ fn scratch_demo(n: usize) []u8 in region out {
               (block
                 (return_
                   (primary
-                    (alloc
+                    (alloc_many
                       (type
-                        (array_type
-                          (type
-                            (primitive))))
+                        (primitive))
                       (primary
                         (identifier)))))))))
         (return_
           (primary
-            (alloc
+            (alloc_many
               (type
-                (array_type
-                  (type
-                    (primitive))))
+                (primitive))
               (primary
                 (identifier)))))))))
 
@@ -191,13 +192,14 @@ fn containers(flag: bool) ! {
   #reserve(&xs, 8)
   #push(&xs, 1)
   _ = try #pop(&xs)
-  #delete(&xs, 0)
+  _ = #remove(&xs, 0)
 
   m: map[str]i32
   c: map[str, hash_fn, eq_fn]u64
-  #upsert(&m, "a", 0).* += 1
+  #set(&m, "a", 0).* += 1
+  _ = try #get(&m, "a")
   if "a" in m && flag {
-    _ = #delete(&m, "a")
+    _ = #delete(&m, "a") catch 0
   }
   for k, *v in m {
     v.* += 1
@@ -244,11 +246,15 @@ fn containers(flag: bool) ! {
                 (unary_prefix
                   (primary
                     (identifier)))))))
-        (delete
-          (unary_prefix
-            (primary
-              (identifier)))
-          (number_))
+        (assignment
+          (primary
+            (identifier))
+          (primary
+            (remove
+              (unary_prefix
+                (primary
+                  (identifier)))
+              (number_))))
         (variable
           (identifier)
           (type_qualifier
@@ -275,13 +281,23 @@ fn containers(flag: bool) ! {
           (primary
             (unary_postfix
               (primary
-                (upsert
+                (set
                   (unary_prefix
                     (primary
                       (identifier)))
                   (string_)
                   (number_)))))
           (number_))
+        (assignment
+          (primary
+            (identifier))
+          (try_
+            (primary
+              (get
+                (unary_prefix
+                  (primary
+                    (identifier)))
+                (string_)))))
         (if_
           (binary
             (binary
@@ -294,12 +310,14 @@ fn containers(flag: bool) ! {
             (assignment
               (primary
                 (identifier))
-              (primary
-                (delete
-                  (unary_prefix
-                    (primary
-                      (identifier)))
-                  (string_))))))
+              (catch_
+                (primary
+                  (delete
+                    (unary_prefix
+                      (primary
+                        (identifier)))
+                    (string_)))
+                (number_)))))
         (for_
           (for_condition
             (identifier)

@@ -2,7 +2,7 @@
 Type parameters and type arguments
 ==================
 fn push<T>(arena: *Arena) *T {
-  return #cast(*T, raw(arena, #sizeof(T)))
+  return #cast(*T, raw(arena, #typeof(T).size))
 }
 fn min<T>(a, b: T) T {
   return a
@@ -61,10 +61,13 @@ fn main() {
                     (identifier))
                   call_args: (primary
                     (identifier))
-                  call_args: (size
-                    (type
-                      (field_type
-                        (identifier))))))))))))
+                  call_args: (primary
+                    (field_access
+                      (typeof
+                        (type
+                          (field_type
+                            (identifier))))
+                      (identifier)))))))))))
   (declaration
     (fn
       name: (identifier)

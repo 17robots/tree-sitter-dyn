@@ -144,12 +144,12 @@ int main(int argc, char **argv) {
   /* Verify region, map, dynamic array, and container builtin highlights. */
   const char regions[] =
     "struct Doc { mem: region, xs: [..]i32, m: map[str]i32 }\n"
-    "fn work() str in region out {\n"
+    "fn work() []u8 in region out {\n"
     "  region scratch(from: &out) {\n"
     "    p := #alloc(i32)\n"
     "    _ = p\n"
     "  }\n"
-    "  in out { return #clone(\"hi\") }\n"
+    "  in out { return #alloc_many(u8, 4) }\n"
     "}\n";
   TSTree *rtree = ts_parser_parse_string(parser, NULL, regions, sizeof(regions) - 1);
   assert(rtree && !ts_node_has_error(ts_tree_root_node(rtree)));
@@ -170,7 +170,7 @@ int main(int argc, char **argv) {
     ts_query_cursor_exec(cursor, query, ts_tree_root_node(rtree));
     TSQueryMatch match;
     uint32_t capture_index;
-    int saw_region_type = 0, saw_map_type = 0, saw_region_kw = 0, saw_alloc = 0, saw_clone = 0;
+    int saw_region_type = 0, saw_map_type = 0, saw_region_kw = 0, saw_alloc = 0, saw_alloc_many = 0;
     while (ts_query_cursor_next_capture(cursor, &match, &capture_index)) {
       TSQueryCapture cap = match.captures[capture_index];
       uint32_t start = ts_node_start_byte(cap.node), end = ts_node_end_byte(cap.node), size = 0;
@@ -181,9 +181,9 @@ int main(int argc, char **argv) {
       if (tlen == 3 && !memcmp(tok, "map", 3) && !memcmp(cname, "type.builtin", 12)) saw_map_type = 1;
       if (tlen == 6 && !memcmp(tok, "region", 6) && !memcmp(cname, "keyword", 7)) saw_region_kw = 1;
       if (tlen == 6 && !memcmp(tok, "#alloc", 6) && !memcmp(cname, "function.builtin", 16)) saw_alloc = 1;
-      if (tlen == 6 && !memcmp(tok, "#clone", 6) && !memcmp(cname, "function.builtin", 16)) saw_clone = 1;
+      if (tlen == 11 && !memcmp(tok, "#alloc_many", 11) && !memcmp(cname, "function.builtin", 16)) saw_alloc_many = 1;
     }
-    assert(saw_region_type && saw_map_type && saw_region_kw && saw_alloc && saw_clone);
+    assert(saw_region_type && saw_map_type && saw_region_kw && saw_alloc && saw_alloc_many);
     ts_query_cursor_delete(cursor);
     ts_query_delete(query);
     free(text);
