@@ -2,7 +2,7 @@
 Type constraints, metadata, and hardware SIMD builtins
 ================================================================================
 
-#no_race_check
+#file(no_race_check)
 
 type Float = f32 | f64
 type Health = f32 #meta(Range{ min: 0.0, max: 100.0 })
@@ -19,7 +19,7 @@ enum State #meta(Range{ min: 0.0, max: 1.0 }) {
   Active,
 }
 
-fn clamp_send<T: Float & Send, U: struct & #meta(Range)>(v: T, _u: U) T {
+fn clamp_send<T: Float & Send, U: struct & #has_meta(Range)>(v: T, _u: U) T {
   _ = #metaof(Particle, Range)
   return v
 }
@@ -30,9 +30,9 @@ fn simd_and_arrays(a, b: f32x4, tbl, idx: u8x16) f32 {
     #reserve(&ps, 16)
     #push(&ps, Particle{ x: 1.0 })
     #clear(&ps)
-    _ = #simd_shuffle(tbl, idx)
-    _ = #simd_movemask(#simd_lt(a, b))
-    m := #simd_min(a, b) + #simd_max(a, b)
+    _ = #simd(.shuffle, tbl, idx)
+    _ = #simd(.movemask, #simd(.lt, a, b))
+    m := #simd(.min, a, b) + #simd(.max, a, b)
     return m[0]
   }
 }
@@ -40,7 +40,8 @@ fn simd_and_arrays(a, b: f32x4, tbl, idx: u8x16) f32 {
 --------------------------------------------------------------------------------
 
 (source_file
-  (no_race_check_directive)
+  (file_directive
+    (file_option))
   (declaration
     (type_alias
       (identifier)
@@ -144,28 +145,29 @@ fn simd_and_arrays(a, b: f32x4, tbl, idx: u8x16) f32 {
               (unary_prefix (primary (identifier))))
             (assignment
               (primary (identifier))
-              (simd_op (primary (identifier)) (primary (identifier))))
+              (simd_op (primary (enum_shorthand (identifier))) (primary (identifier)) (primary (identifier))))
             (assignment
               (primary (identifier))
               (simd_op
-                (simd_op (primary (identifier)) (primary (identifier)))))
+                (primary (enum_shorthand (identifier)))
+                (simd_op (primary (enum_shorthand (identifier))) (primary (identifier)) (primary (identifier)))))
             (variable
               (identifier)
               (binary
-                (simd_op (primary (identifier)) (primary (identifier)))
-                (simd_op (primary (identifier)) (primary (identifier)))))
+                (simd_op (primary (enum_shorthand (identifier))) (primary (identifier)) (primary (identifier)))
+                (simd_op (primary (enum_shorthand (identifier))) (primary (identifier)) (primary (identifier)))))
             (return_
               (primary (index (primary (identifier)) (number_))))))))))
 
 ================================================================================
-Smart comptime: #if, #for, #case, #field, #variant, #type, #meta query, #target expression
+Smart comptime: #if, #for, #case, #field, #variant, #type, #has_meta query, #target expression
 ================================================================================
 
 fn comptime_demo<T: struct, E: enum>(x: T, ev: E) i32 {
   const info := #typeof(T)
-  #if #target(pointer_bits: 64) && #meta(T, Range) {
+  #if #target(pointer_bits: 64) && #has_meta(T, Range) {
     #for f, idx in info.fields {
-      #if !#meta(f, Range) {
+      #if !#has_meta(f, Range) {
         tmp: #type(f.type_id)
         _ = tmp
         _ = #field(x, f)

@@ -24,6 +24,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -37,6 +41,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -150,6 +158,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -163,6 +175,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -265,6 +281,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -278,6 +298,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -380,6 +404,10 @@
             "named": true
           },
           {
+            "type": "case_expr",
+            "named": true
+          },
+          {
             "type": "catch_",
             "named": true
           },
@@ -393,6 +421,10 @@
           },
           {
             "type": "fn_literal",
+            "named": true
+          },
+          {
+            "type": "if_expr",
             "named": true
           },
           {
@@ -506,6 +538,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -519,6 +555,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -632,6 +672,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -645,6 +689,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -743,6 +791,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -756,6 +808,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -914,10 +970,6 @@
           "named": true
         },
         {
-          "type": "race_sync",
-          "named": true
-        },
-        {
           "type": "region_stmt",
           "named": true
         },
@@ -942,10 +994,6 @@
           "named": true
         },
         {
-          "type": "tie",
-          "named": true
-        },
-        {
           "type": "try_",
           "named": true
         },
@@ -959,6 +1007,10 @@
         },
         {
           "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "yield_",
           "named": true
         }
       ]
@@ -1014,6 +1066,10 @@
             "named": true
           },
           {
+            "type": "case_expr",
+            "named": true
+          },
+          {
             "type": "catch_",
             "named": true
           },
@@ -1027,6 +1083,10 @@
           },
           {
             "type": "fn_literal",
+            "named": true
+          },
+          {
+            "type": "if_expr",
             "named": true
           },
           {
@@ -1192,6 +1252,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -1205,6 +1269,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -1323,6 +1391,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "case_pattern",
           "named": true
         },
@@ -1379,6 +1451,10 @@
           "named": true
         },
         {
+          "type": "if_expr",
+          "named": true
+        },
+        {
           "type": "in_stmt",
           "named": true
         },
@@ -1416,10 +1492,6 @@
         },
         {
           "type": "push",
-          "named": true
-        },
-        {
-          "type": "race_sync",
           "named": true
         },
         {
@@ -1467,7 +1539,365 @@
           "named": true
         },
         {
-          "type": "tie",
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "type_alias",
+          "named": true
+        },
+        {
+          "type": "type_pattern",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        },
+        {
+          "type": "yield_",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "case_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "case_expr",
+          "named": true
+        },
+        {
+          "type": "case_expr_arm",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "metaof",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "region_config",
+          "named": true
+        },
+        {
+          "type": "simd_op",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "target_directive",
+          "named": true
+        },
+        {
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "case_expr_arm",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "break_",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_",
+          "named": true
+        },
+        {
+          "type": "case_expr",
+          "named": true
+        },
+        {
+          "type": "case_pattern",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "clear",
+          "named": true
+        },
+        {
+          "type": "const_variable",
+          "named": true
+        },
+        {
+          "type": "continue_",
+          "named": true
+        },
+        {
+          "type": "defer",
+          "named": true
+        },
+        {
+          "type": "delete",
+          "named": true
+        },
+        {
+          "type": "errdefer",
+          "named": true
+        },
+        {
+          "type": "fail_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "for_",
+          "named": true
+        },
+        {
+          "type": "if_",
+          "named": true
+        },
+        {
+          "type": "if_expr",
+          "named": true
+        },
+        {
+          "type": "in_stmt",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "metaof",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "panic",
+          "named": true
+        },
+        {
+          "type": "pointer_binding",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "push",
+          "named": true
+        },
+        {
+          "type": "region_config",
+          "named": true
+        },
+        {
+          "type": "region_stmt",
+          "named": true
+        },
+        {
+          "type": "remove",
+          "named": true
+        },
+        {
+          "type": "reserve",
+          "named": true
+        },
+        {
+          "type": "return_",
+          "named": true
+        },
+        {
+          "type": "set",
+          "named": true
+        },
+        {
+          "type": "simd_op",
+          "named": true
+        },
+        {
+          "type": "static_assert",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "target_directive",
           "named": true
         },
         {
@@ -1509,6 +1939,10 @@
         {
           "type": "wrapping",
           "named": true
+        },
+        {
+          "type": "yield_",
+          "named": true
         }
       ]
     }
@@ -1538,6 +1972,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -1551,6 +1989,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -1653,6 +2095,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -1666,6 +2112,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -1783,6 +2233,14 @@
           "named": true
         },
         {
+          "type": "break_",
+          "named": true
+        },
+        {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -1791,11 +2249,23 @@
           "named": true
         },
         {
+          "type": "continue_",
+          "named": true
+        },
+        {
+          "type": "fail_",
+          "named": true
+        },
+        {
           "type": "float_op",
           "named": true
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -1815,6 +2285,10 @@
           "named": true
         },
         {
+          "type": "panic",
+          "named": true
+        },
+        {
           "type": "pointer_slice",
           "named": true
         },
@@ -1824,6 +2298,10 @@
         },
         {
           "type": "region_config",
+          "named": true
+        },
+        {
+          "type": "return_",
           "named": true
         },
         {
@@ -1864,6 +2342,10 @@
         },
         {
           "type": "wrapping",
+          "named": true
+        },
+        {
+          "type": "yield_",
           "named": true
         }
       ]
@@ -1909,6 +2391,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -1922,6 +2408,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -2020,6 +2510,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -2037,6 +2531,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -2319,6 +2817,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -2332,6 +2834,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -2484,6 +2990,10 @@
             "named": true
           },
           {
+            "type": "case_expr",
+            "named": true
+          },
+          {
             "type": "catch_",
             "named": true
           },
@@ -2497,6 +3007,10 @@
           },
           {
             "type": "fn_literal",
+            "named": true
+          },
+          {
+            "type": "if_expr",
             "named": true
           },
           {
@@ -2709,6 +3223,10 @@
           "named": true
         },
         {
+          "type": "meta_attribute",
+          "named": true
+        },
+        {
           "type": "type",
           "named": true
         }
@@ -2746,6 +3264,10 @@
       "types": [
         {
           "type": "fn_param",
+          "named": true
+        },
+        {
+          "type": "meta_attribute",
           "named": true
         },
         {
@@ -2820,6 +3342,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -2833,6 +3359,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -3004,6 +3534,47 @@
     }
   },
   {
+    "type": "file_directive",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "file_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "file_option",
+    "named": true,
+    "fields": {
+      "library": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "string_",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "target_condition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "float_op",
     "named": true,
     "fields": {},
@@ -3028,6 +3599,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -3041,6 +3616,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -3146,6 +3725,10 @@
           "named": true
         },
         {
+          "type": "meta_attribute",
+          "named": true
+        },
+        {
           "type": "region_clause",
           "named": true
         },
@@ -3205,6 +3788,10 @@
       "types": [
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "meta_attribute",
           "named": true
         },
         {
@@ -3329,6 +3916,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -3346,6 +3937,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -3494,6 +4089,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -3507,6 +4106,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -3605,6 +4208,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -3618,6 +4225,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -3720,6 +4331,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -3737,6 +4352,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -3811,6 +4430,129 @@
     }
   },
   {
+    "type": "if_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "case_expr",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "metaof",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "region_config",
+          "named": true
+        },
+        {
+          "type": "simd_op",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "target_directive",
+          "named": true
+        },
+        {
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "value_block",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "import",
     "named": true,
     "fields": {
@@ -3865,6 +4607,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -3878,6 +4624,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -3976,6 +4726,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -3989,6 +4743,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -4063,22 +4821,6 @@
     }
   },
   {
-    "type": "link_directive",
-    "named": true,
-    "fields": {
-      "library": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "string_",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "load",
     "named": true,
     "fields": {},
@@ -4118,6 +4860,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -4131,6 +4877,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -4233,6 +4983,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -4246,6 +5000,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -4344,6 +5102,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -4357,6 +5119,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -4459,6 +5225,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -4472,6 +5242,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -4600,6 +5374,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -4613,6 +5391,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -4726,6 +5508,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -4739,6 +5525,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -4928,6 +5718,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -4941,6 +5735,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -5015,11 +5813,6 @@
     }
   },
   {
-    "type": "race_sync",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "range",
     "named": true,
     "fields": {},
@@ -5044,6 +5837,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -5057,6 +5854,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -5155,6 +5956,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -5172,6 +5977,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -5312,6 +6121,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -5325,6 +6138,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -5448,6 +6265,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -5461,6 +6282,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -5563,6 +6388,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -5576,6 +6405,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -5674,6 +6507,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -5687,6 +6524,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -5785,6 +6626,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -5798,6 +6643,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -5896,6 +6745,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -5909,6 +6762,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -6007,6 +6864,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -6020,6 +6881,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -6107,23 +6972,15 @@
           "named": true
         },
         {
-          "type": "link_directive",
+          "type": "file_directive",
           "named": true
         },
         {
-          "type": "no_race_check_directive",
-          "named": true
-        },
-        {
-          "type": "raw_directive",
+          "type": "meta_attribute",
           "named": true
         },
         {
           "type": "shebang",
-          "named": true
-        },
-        {
-          "type": "target_directive",
           "named": true
         }
       ]
@@ -6154,6 +7011,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -6167,6 +7028,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -6341,6 +7206,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -6358,6 +7227,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -6456,6 +7329,10 @@
             "named": true
           },
           {
+            "type": "case_expr",
+            "named": true
+          },
+          {
             "type": "catch_",
             "named": true
           },
@@ -6469,6 +7346,10 @@
           },
           {
             "type": "fn_literal",
+            "named": true
+          },
+          {
+            "type": "if_expr",
             "named": true
           },
           {
@@ -6586,6 +7467,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -6599,6 +7484,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -6722,117 +7611,6 @@
     }
   },
   {
-    "type": "tie",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "asm",
-          "named": true
-        },
-        {
-          "type": "binary",
-          "named": true
-        },
-        {
-          "type": "bool_",
-          "named": true
-        },
-        {
-          "type": "catch_",
-          "named": true
-        },
-        {
-          "type": "char_",
-          "named": true
-        },
-        {
-          "type": "float_op",
-          "named": true
-        },
-        {
-          "type": "fn_literal",
-          "named": true
-        },
-        {
-          "type": "load",
-          "named": true
-        },
-        {
-          "type": "metaof",
-          "named": true
-        },
-        {
-          "type": "null_",
-          "named": true
-        },
-        {
-          "type": "number_",
-          "named": true
-        },
-        {
-          "type": "pointer_slice",
-          "named": true
-        },
-        {
-          "type": "primary",
-          "named": true
-        },
-        {
-          "type": "region_config",
-          "named": true
-        },
-        {
-          "type": "simd_op",
-          "named": true
-        },
-        {
-          "type": "string_",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "target_directive",
-          "named": true
-        },
-        {
-          "type": "try_",
-          "named": true
-        },
-        {
-          "type": "typeof",
-          "named": true
-        },
-        {
-          "type": "unary_prefix",
-          "named": true
-        },
-        {
-          "type": "volatile_load",
-          "named": true
-        },
-        {
-          "type": "volatile_store",
-          "named": true
-        },
-        {
-          "type": "wrapping",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "try_",
     "named": true,
     "fields": {},
@@ -6857,6 +7635,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -6870,6 +7652,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -7139,6 +7925,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -7152,6 +7942,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -7235,6 +8029,10 @@
       "types": [
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "meta_attribute",
           "named": true
         },
         {
@@ -7323,6 +8121,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -7336,6 +8138,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -7438,6 +8244,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -7451,6 +8261,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -7549,6 +8363,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -7562,6 +8380,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -7666,6 +8488,129 @@
     }
   },
   {
+    "type": "value_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "case_expr",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "metaof",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "region_config",
+          "named": true
+        },
+        {
+          "type": "simd_op",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "target_directive",
+          "named": true
+        },
+        {
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "variable",
     "named": true,
     "fields": {},
@@ -7690,6 +8635,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -7707,6 +8656,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -7854,6 +8807,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -7867,6 +8824,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -7969,6 +8930,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -7982,6 +8947,10 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -8084,6 +9053,10 @@
           "named": true
         },
         {
+          "type": "case_expr",
+          "named": true
+        },
+        {
           "type": "catch_",
           "named": true
         },
@@ -8097,6 +9070,129 @@
         },
         {
           "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
+          "named": true
+        },
+        {
+          "type": "load",
+          "named": true
+        },
+        {
+          "type": "metaof",
+          "named": true
+        },
+        {
+          "type": "null_",
+          "named": true
+        },
+        {
+          "type": "number_",
+          "named": true
+        },
+        {
+          "type": "pointer_slice",
+          "named": true
+        },
+        {
+          "type": "primary",
+          "named": true
+        },
+        {
+          "type": "region_config",
+          "named": true
+        },
+        {
+          "type": "simd_op",
+          "named": true
+        },
+        {
+          "type": "string_",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "target_directive",
+          "named": true
+        },
+        {
+          "type": "try_",
+          "named": true
+        },
+        {
+          "type": "typeof",
+          "named": true
+        },
+        {
+          "type": "unary_prefix",
+          "named": true
+        },
+        {
+          "type": "volatile_load",
+          "named": true
+        },
+        {
+          "type": "volatile_store",
+          "named": true
+        },
+        {
+          "type": "wrapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "yield_",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "bool_",
+          "named": true
+        },
+        {
+          "type": "case_expr",
+          "named": true
+        },
+        {
+          "type": "catch_",
+          "named": true
+        },
+        {
+          "type": "char_",
+          "named": true
+        },
+        {
+          "type": "float_op",
+          "named": true
+        },
+        {
+          "type": "fn_literal",
+          "named": true
+        },
+        {
+          "type": "if_expr",
           "named": true
         },
         {
@@ -8235,6 +9331,10 @@
     "named": false
   },
   {
+    "type": "#file",
+    "named": false
+  },
+  {
     "type": "#floor",
     "named": false
   },
@@ -8256,10 +9356,6 @@
   },
   {
     "type": "#if",
-    "named": false
-  },
-  {
-    "type": "#link",
     "named": false
   },
   {
@@ -8291,10 +9387,6 @@
     "named": false
   },
   {
-    "type": "#race_sync",
-    "named": false
-  },
-  {
     "type": "#remove",
     "named": false
   },
@@ -8311,31 +9403,7 @@
     "named": false
   },
   {
-    "type": "#simd_eq",
-    "named": false
-  },
-  {
-    "type": "#simd_lookup",
-    "named": false
-  },
-  {
-    "type": "#simd_lt",
-    "named": false
-  },
-  {
-    "type": "#simd_max",
-    "named": false
-  },
-  {
-    "type": "#simd_min",
-    "named": false
-  },
-  {
-    "type": "#simd_movemask",
-    "named": false
-  },
-  {
-    "type": "#simd_shuffle",
+    "type": "#simd",
     "named": false
   },
   {
@@ -8352,10 +9420,6 @@
   },
   {
     "type": "#target",
-    "named": false
-  },
-  {
-    "type": "#tie",
     "named": false
   },
   {
@@ -8664,12 +9728,16 @@
     "named": false
   },
   {
+    "type": "link",
+    "named": false
+  },
+  {
     "type": "map",
     "named": false
   },
   {
-    "type": "no_race_check_directive",
-    "named": true
+    "type": "no_race_check",
+    "named": false
   },
   {
     "type": "nocopy",
@@ -8696,8 +9764,8 @@
     "named": false
   },
   {
-    "type": "raw_directive",
-    "named": true
+    "type": "raw",
+    "named": false
   },
   {
     "type": "region",
@@ -8713,6 +9781,10 @@
   },
   {
     "type": "struct",
+    "named": false
+  },
+  {
+    "type": "target",
     "named": false
   },
   {
@@ -8758,6 +9830,10 @@
   {
     "type": "variadic",
     "named": true
+  },
+  {
+    "type": "yield",
+    "named": false
   },
   {
     "type": "{",

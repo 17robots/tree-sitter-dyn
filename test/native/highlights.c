@@ -85,7 +85,7 @@ int main(int argc, char **argv) {
   ts_tree_delete(tree);
   /* Verify error-handling, shorthand, generic call, and struct-literal captures. */
   const char modern[] =
-    "#link(\"m\")\n"
+    "#file(link(\"m\"))\n"
     "enum A { Miss(str) }\n"
     "enum B { Fail(i32) }\n"
     "fn work<T>(cb: fn(id: str) T!(A | B)) T!(A | B) {\n"
@@ -127,7 +127,7 @@ int main(int argc, char **argv) {
       const char *tok = modern + start;
       uint32_t tlen = end - start;
       const char *cname = ts_query_capture_name_for_id(query, cap.index, &size);
-      if (tlen == 5 && !memcmp(tok, "#link", 5) && !memcmp(cname, "keyword.directive", 17)) saw_link = 1;
+      if (tlen == 5 && !memcmp(tok, "#file", 5) && !memcmp(cname, "keyword.directive", 17)) saw_link = 1;
       if (tlen == 3 && !memcmp(tok, "try", 3) && !memcmp(cname, "keyword.", 8)) saw_try = 1;
       if (tlen == 5 && !memcmp(tok, "catch", 5) && !memcmp(cname, "keyword.", 8)) saw_catch = 1;
       if (tlen == 3 && !memcmp(tok, "err", 3) && size == 8 && !memcmp(cname, "variable", 8)) saw_err = 1;

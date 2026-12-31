@@ -1,0 +1,125 @@
+================================================================================
+File directives, pluggable #meta, #has_meta constraints, nocopy enum, if/case exprs
+================================================================================
+
+#file(raw, no_race_check, link("m"), target(os: linux, pointer_bits: 64))
+#meta(Tag)
+
+nocopy enum Handle {
+  Empty,
+  Open(i32),
+}
+
+fn check_pkt<T: struct & #has_meta(Packet) #meta(Send)>(sql: str #meta(SqlSink)) i32 #meta(NoAlloc) {
+  x := if true { 1 } else { yield 2 }
+  y := case x {
+    1 => 10
+    _ => { yield 20 }
+  }
+  _ = sql
+  return y
+}
+
+extern fn raw_call(p: rawptr) i32 #meta(BlockingIO)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (file_directive
+    (file_option)
+    (file_option)
+    (file_option
+      library: (string_))
+    (file_option
+      (target_condition
+        (identifier)
+        (identifier))
+      (target_condition
+        (identifier)
+        (number_))))
+  (meta_attribute
+    (primary
+      (identifier)))
+  (declaration
+    (enum
+      (identifier)
+      (enum_member
+        (identifier))
+      (enum_member
+        (identifier)
+        (type
+          (primitive)))))
+  (declaration
+    (fn
+      name: (identifier)
+      (type_parameter
+        (identifier)
+        (type_constraint
+          (type_constraint_and
+            (type_constraint_and
+              (type_constraint_atom))
+            (type_constraint_atom
+              (type
+                (field_type
+                  (identifier))))))
+        (meta_attribute
+          (primary
+            (identifier))))
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive)))
+        (meta_attribute
+          (primary
+            (identifier))))
+      (type
+        (primitive))
+      (meta_attribute
+        (primary
+          (identifier)))
+      (block
+        (variable
+          (identifier)
+          (if_expr
+            (bool_)
+            (value_block
+              (number_))
+            (value_block
+              (block
+                (yield_
+                  (number_))))))
+        (variable
+          (identifier)
+          (case_expr
+            (primary
+              (identifier))
+            (case_expr_arm
+              (case_pattern
+                (number_))
+              (number_))
+            (case_expr_arm
+              (block
+                (yield_
+                  (number_))))))
+        (assignment
+          (primary
+            (identifier))
+          (primary
+            (identifier)))
+        (return_
+          (primary
+            (identifier))))))
+  (declaration
+    (extern_fn
+      name: (identifier)
+      (fn_param
+        (identifier)
+        (type_qualifier
+          (type
+            (primitive))))
+      (type
+        (primitive))
+      (meta_attribute
+        (primary
+          (identifier))))))

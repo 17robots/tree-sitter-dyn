@@ -3,7 +3,7 @@ SIMD lookup and fallible reserve
 ================================================================================
 
 fn f(tbl: u8x16, idx: u8x16, xs: *[..]i32) ! {
-  _ = #simd_lookup(tbl, idx)
+  _ = #simd(.lookup, tbl, idx)
   try #try_reserve(xs, 16)
 }
 
@@ -38,6 +38,9 @@ fn f(tbl: u8x16, idx: u8x16, xs: *[..]i32) ! {
           (primary
             (identifier))
           (simd_op
+            (primary
+              (enum_shorthand
+                (identifier)))
             (primary
               (identifier))
             (primary

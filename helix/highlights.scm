@@ -21,7 +21,7 @@
 (fn name: (identifier) @function)
 (extern_fn name: (identifier) @function)
 (export_fn name: (identifier) @function)
-[ "#alloc" "#alloc_many" "#asm" "#assert" "#bitcast" "#cast" "#ceil" "#clear" "#clz" "#ctz" "#delete" "#field" "#floor" "#fma" "#get" "#has_meta" "#load" "#meta" "#metaof" "#panic" "#pop" "#popcnt" "#push" "#race_sync" "#remove" "#reserve" "#round" "#set" "#simd_eq" "#simd_lookup" "#simd_lt" "#simd_max" "#simd_min" "#simd_movemask" "#simd_shuffle" "#slice" "#sqrt" "#take" "#tie" "#trunc" "#try_alloc" "#try_alloc_many" "#try_reserve" "#type" "#typeof" "#variant" "#volatile_load" "#volatile_store" "#wrapping" ] @function.builtin
+[ "#alloc" "#alloc_many" "#asm" "#assert" "#bitcast" "#cast" "#ceil" "#clear" "#clz" "#ctz" "#delete" "#field" "#floor" "#fma" "#get" "#has_meta" "#load" "#meta" "#metaof" "#panic" "#pop" "#popcnt" "#push" "#remove" "#reserve" "#round" "#set" "#simd" "#slice" "#sqrt" "#take" "#trunc" "#try_alloc" "#try_alloc_many" "#try_reserve" "#type" "#typeof" "#variant" "#volatile_load" "#volatile_store" "#wrapping" ] @function.builtin
 (call (primary (identifier) @function))
 (call (primary (field_access (identifier) @function)))
 (call (primary (generic_instantiation (identifier) @function)))
@@ -35,10 +35,10 @@
 (fn_type "region" @keyword)
 
 [ "case" "#case" "catch" "else" "if" "#if" ] @keyword.control.conditional
-[ "#link" "#target" (no_race_check_directive) (raw_directive) ] @keyword.directive
+[ "#file" "#target" ] @keyword.directive
 [ (break_) (continue_) ] @keyword.control
 [ "for" "#for" "in" ] @keyword.control.repeat
-[ "fail" "return" "try" ] @keyword.control.return
+[ "fail" "return" "try" "yield" ] @keyword.control.return
 
 ; label
 (break_ label: (identifier) @label)

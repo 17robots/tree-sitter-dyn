@@ -41,6 +41,7 @@ module.exports = grammar({
       "errdefer",
       "break",
       "continue",
+      "yield",
       "case",
       "fn",
       "struct",
@@ -89,21 +90,33 @@ module.exports = grammar({
     [$.variable, $.binary],
     [$.assignment, $.binary],
     [$.block, $.binary],
+    [$.block, $.value_block],
+    [$.if_, $.value_block],
+    [$.case_, $.case_expr],
+    [$.case_arm, $.case_expr_arm],
+    [$.case_arm, $.case_expr_arm, $.primary],
+    [$.block, $.case_expr_arm],
+    [$.case_expr_arm, $.primary],
   ],
   rules: {
     source_file: ($) =>
       seq(
         optional($.shebang),
-        repeat(choice($.target_directive, $.link_directive, $.no_race_check_directive, $.raw_directive, $.declaration)),
+        repeat(choice($.file_directive, $.meta_attribute, $.declaration)),
       ),
     shebang: (_) => token(seq("#!", /[^\n]*/)),
+    file_directive: ($) =>
+      seq(token("#file"), "(", commaSep1($.file_option), ")"),
+    file_option: ($) =>
+      choice(
+        token("raw"),
+        token("no_race_check"),
+        seq(token("link"), "(", field("library", $.string_), ")"),
+        seq(token("target"), "(", commaSep1($.target_condition), ")"),
+      ),
     target_directive: ($) =>
       seq(token("#target"), "(", commaSep1($.target_condition), ")"),
     target_condition: ($) => seq($.identifier, ":", choice($.identifier, $.number_)),
-    link_directive: ($) =>
-      seq(token("#link"), "(", field("library", $.string_), ")"),
-    no_race_check_directive: (_) => token("#no_race_check"),
-    raw_directive: (_) => token("#raw"),
     declaration: ($) =>
       choice(
         $.use,
@@ -176,6 +189,7 @@ module.exports = grammar({
       seq(
         $.identifier,
         optional(seq(":", $.type_constraint)),
+        optional($.meta_attribute),
         optional(seq("=", $.type)),
       ),
     type_constraint: ($) =>
@@ -196,7 +210,7 @@ module.exports = grammar({
       choice(
         token("struct"),
         token("enum"),
-        seq(token("#meta"), "(", $.type, ")"),
+        seq(token("#has_meta"), "(", $.type, ")"),
         $._type_body,
       ),
     struct_member: ($) =>
@@ -209,6 +223,7 @@ module.exports = grammar({
       ),
     enum: ($) =>
       seq(
+        optional(token("nocopy")),
         token("enum"),
         optional(seq("(", choice($.primitive, $.field_type), ")")),
         $.identifier,
@@ -230,6 +245,7 @@ module.exports = grammar({
         ")",
         optional(choice($.fallible_type, $.type)),
         optional($.region_clause),
+        optional($.meta_attribute),
         $.block,
       ),
     region_clause: ($) =>
@@ -245,6 +261,7 @@ module.exports = grammar({
         commaSep($.fn_param),
         ")",
         optional($.type),
+        optional($.meta_attribute),
         $.block,
       ),
     extern_fn: ($) =>
@@ -260,8 +277,9 @@ module.exports = grammar({
             optional($.variadic),
           ),
           ")",
-          // The return type starts on the same line as the ")".
+          // The return type and #meta start on the same line as the ")".
           optional(seq(token.immediate(/[ \t]+/), $.type)),
+          optional(seq(token.immediate(/[ \t]+/), $.meta_attribute)),
         ),
       ),
     extern_variable: ($) =>
@@ -272,7 +290,7 @@ module.exports = grammar({
         $.type_qualifier,
       ),
     fn_param: ($) =>
-      seq($.identifier, repeat(seq(",", $.identifier)), $.type_qualifier),
+      seq($.identifier, repeat(seq(",", $.identifier)), $.type_qualifier, optional($.meta_attribute)),
     variadic_param: ($) =>
       seq(field("name", $.identifier), ":", $.variadic, field("type", $.type)),
     variadic: (_) => "...",
@@ -281,6 +299,7 @@ module.exports = grammar({
       choice(
         $.return_,
         $.fail_,
+        $.yield_,
         $.continue_,
         $.break_,
         $.variable,
@@ -304,8 +323,6 @@ module.exports = grammar({
         $.remove,
         $.reserve,
         $.set,
-        $.tie,
-        $.race_sync,
         $.asm,
         $.volatile_store,
         $.type_alias,
@@ -348,6 +365,7 @@ module.exports = grammar({
     in_stmt: ($) => prec.dynamic(10, seq(token("in"), $.expression, $.block)),
     return_: ($) => prec.right(PREC.EQUALITY, seq(token("return"), optional($.expression))),
     fail_: ($) => prec.right(PREC.EQUALITY, seq(token("fail"), optional($.expression))),
+    yield_: ($) => prec.right(PREC.EQUALITY, seq(token("yield"), $.expression)),
     continue_: ($) => prec.right(seq(token("continue"), optional(field("label", $.identifier)))),
     break_: ($) =>
       prec.right(seq(token("break"), optional(field("label", $.identifier)))),
@@ -574,6 +592,8 @@ module.exports = grammar({
         $.unary_prefix,
         $.try_,
         $.catch_,
+        $.if_expr,
+        $.case_expr,
         $.binary,
         $.pointer_slice,
         $.wrapping,
@@ -589,6 +609,15 @@ module.exports = grammar({
         $.volatile_store,
       ),
     try_: ($) => prec(PREC.PREFIX, seq(token("try"), $.expression)),
+    _catch_ctrl: ($) =>
+      choice(
+        $.return_,
+        $.fail_,
+        $.break_,
+        $.continue_,
+        $.yield_,
+        $.panic,
+      ),
     catch_: ($) =>
       prec.right(
         PREC.ASSIGN,
@@ -598,8 +627,37 @@ module.exports = grammar({
           choice(
             $.block,
             prec(1, seq(field("binding", $.identifier), $.block)),
+            prec(2, $._catch_ctrl),
+            prec(2, seq(field("binding", $.identifier), $._catch_ctrl)),
             $.expression,
           ),
+        ),
+      ),
+    value_block: ($) =>
+      choice(
+        $.block,
+        seq("{", $.expression, "}"),
+      ),
+    if_expr: ($) =>
+      seq(
+        token("if"),
+        $.expression,
+        $.value_block,
+        token("else"),
+        choice($.if_expr, $.value_block),
+      ),
+    case_expr: ($) =>
+      seq(token("case"), $.expression, "{", repeat($.case_expr_arm), "}"),
+    case_expr_arm: ($) =>
+      choice(
+        seq($.type_pattern, repeat(seq(",", $.type)), "=>", choice(seq("{", $.expression, "}"), $.statement, $.expression)),
+        seq(
+          choice(
+            seq("_", optional(seq("(", commaSep1(choice($.expression, $.pointer_binding)), ")"))),
+            seq($.case_pattern, repeat(seq(",", $.case_pattern))),
+          ),
+          "=>",
+          choice(seq("{", $.expression, "}"), $.statement, $.expression),
         ),
       ),
     // What indexing, calls and field access apply to: a primary, or a
@@ -719,7 +777,7 @@ module.exports = grammar({
         ")",
       ),
     metaof: ($) =>
-      seq(choice(token("#metaof"), token("#has_meta"), token("#meta")), "(", choice($.type, $.expression), ",", $.type, ")"),
+      seq(choice(token("#metaof"), token("#has_meta")), "(", choice($.type, $.expression), ",", $.type, ")"),
     alloc: ($) =>
       seq(
         choice(token("#alloc"), token("#try_alloc")),
@@ -746,8 +804,6 @@ module.exports = grammar({
     get: ($) => seq(token("#get"), "(", $.expression, ",", $.expression, ")"),
     set: ($) =>
       seq(token("#set"), "(", $.expression, ",", $.expression, ",", $.expression, ")"),
-    tie: ($) => seq(token("#tie"), "(", commaSep1(choice(token("return"), $.expression)), ")"),
-    race_sync: ($) => seq(token("#race_sync"), "(", ")"),
     // Exactly one access of an integer type at an address.
     volatile_load: ($) =>
       seq(token("#volatile_load"), "(", $.type, ",", $.expression, ")"),
@@ -775,15 +831,7 @@ module.exports = grammar({
       ),
     simd_op: ($) =>
       seq(
-        choice(
-          token("#simd_min"),
-          token("#simd_max"),
-          token("#simd_shuffle"),
-          token("#simd_eq"),
-          token("#simd_lt"),
-          token("#simd_lookup"),
-          token("#simd_movemask"),
-        ),
+        token("#simd"),
         "(",
         commaSep1($.expression),
         ")",
@@ -845,7 +893,8 @@ module.exports = grammar({
           "}",
         ),
       ),
-    struct_literal_member: ($) => seq(reserved("member", $.identifier), ":", $.expression),
+    struct_literal_member: ($) =>
+      seq(reserved("member", $.identifier), optional(seq(":", $.expression))),
     array_literal: ($) => seq("[", commaSep($.expression), "]"),
     bool_: (_) => choice("true", "false"),
     null_: (_) => "nil",
